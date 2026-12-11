@@ -1,27 +1,23 @@
-******************
-Perke's Base Utils
-******************
+*******************
+Core Models and API
+*******************
 
-Extractor
-=========
-.. automodule:: perke.base.extractor
+High-Level API and Base Extractor
+=================================
+.. automodule:: perke.presentation.extractors
+    :members: Extractor, extract_keyphrases, compare_models, download_resources, clear_resources
+
+Domain Models
+=============
+.. automodule:: perke.domain.models
     :members:
 
-Data Structures
-===============
-.. automodule:: perke.base.data_structures
+Exceptions
+==========
+.. automodule:: perke.domain.exceptions
     :members:
 
-Readers
-=======
-.. autoclass:: perke.base.readers.Reader
-    :members:
-
-.. autoclass:: perke.base.readers.RawTextReader
-    :members:
-    :show-inheritance:
-
-Types
-=====
-.. automodule:: perke.base.types
+Types and Constants
+===================
+.. automodule:: perke.domain.types
     :members:

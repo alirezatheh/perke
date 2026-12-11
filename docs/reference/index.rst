@@ -4,7 +4,7 @@ Reference
 .. toctree::
     :maxdepth: 1
 
-    utils
     base
+    plotting
     unsupervised/index
     cli

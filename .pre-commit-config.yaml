@@ -1,70 +1,124 @@
-ci:
-  autofix_prs: false
-  autoupdate_commit_msg: Update pre-commit hooks
-
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.4.0
+    rev: v6.0.0
     hooks:
       - id: check-yaml
+      - id: check-toml
       - id: end-of-file-fixer
       - id: trailing-whitespace
-      - id: double-quote-string-fixer
+      - id: no-commit-to-branch
+        args:
+          - --branch=main
+      - id: check-json
+      - id: pretty-format-json
+        args:
+          - --autofix
+          - --no-sort-keys
+
+  - repo: https://github.com/psf/black
+    rev: 26.3.1
+    hooks:
+      - id: black
+        args:
+          - --preview
+          - --enable-unstable-feature=string_processing
+
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.3.0
+    hooks:
+      - id: flake8
+        additional_dependencies:
+          - flake8-docstrings==1.7.0
+          - flake8-annotations==3.3.1
+        args:
+          - --max-doc-length=79
+          - --docstring-convention=google
+          - --ignore=D100,D104,D105,D107,E203,E501,W503,ANN002,ANN003,ANN101,ANN102,ANN401
+
   - repo: https://github.com/PyCQA/isort
-    rev: 5.12.0
+    rev: 8.0.1
     hooks:
       - id: isort
         args:
           - --profile=black
-          - --line-length=79
-  - repo: https://github.com/psf/black
-    rev: 23.3.0
+          - --project=perke
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
     hooks:
-      - id: black
+      - id: detect-secrets
+
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+      - id: bandit
+        exclude: ^tests/
         args:
-          - --line-length=79
-          - --skip-string-normalization
-  - repo: https://github.com/PyCQA/flake8
-    rev: 6.0.0
+          - --severity-level=all
+          - --confidence-level=all
+
+  - repo: local
     hooks:
-      - id: flake8
+      - id: no-inline-comments
+        name: no-inline-comments
+        entry: python local/precommit/check_no_inline_comments.py
+        language: python
+        types:
+          - python
+        exclude: ^(\.venv/|venv)
+
+      - id: python-file-guidelines
+        name: python-file-guidelines
+        entry: python local/precommit/check_python_file_guidelines.py
+        language: python
+        types:
+          - python
+        exclude: ^(\.venv/|venv)
+
+      - id: test-layout
+        name: test-layout
+        entry: python local/precommit/check_test_layout.py
+        language: python
+        pass_filenames: false
+        files: ^(src|tests)/.*\.py$
+
+      - id: markdown-guidelines
+        name: markdown-guidelines
+        entry: python local/precommit/check_markdown_guidelines.py --fix
+        language: python
+        files: \.(md|markdown|ipynb)$
+        exclude: ^(\.venv/|venv|docs/changelog\.md|docs/code_of_conduct\.md|CODE_OF_CONDUCT\.md|CHANGELOG\.md)
         additional_dependencies:
-          - flake8-docstrings
-          - flake8-annotations
-        args:
-          - --max-doc-length=72
-          - --docstring-convention=numpy
-          # D100 Missing docstring in public module
-          # D104 Missing docstring in public package
-          # D105 Missing docstring in magic method
-          # D200 One-line docstring should fit on one line with quotes
-          # D205 1 blank line required between summary line and description
-          # D301 Use r""" if any backslashes in a docstring
-          # D400 First line should end with a period
-          # D401 First line should be in imperative mood
-          # ANN002 Missing type annotation for *args
-          # ANN003 Missing type annotation for **kwargs
-          # ANN101 Missing type annotation for self in method
-          # ANN102 Missing type annotation for cls in classmethod
-          # ANN401 Dynamically typed expressions (typing.Any) are disallowed
-          # W503 Line break before binary operator
-          - --ignore=
-            - D100
-            - D104
-            - D105
-            - D200
-            - D205
-            - D301
-            - D400
-            - D401
-            - ANN002
-            - ANN003
-            - ANN101
-            - ANN102
-            - ANN401
-            - W503
-        exclude: |
-          (?x)(
-              __init__|
-              tests|
-          )
+          - markdown-it-py==4.3.0
+
+      - id: agent-files
+        name: agent-files
+        entry: python local/precommit/generate_agent_files.py --quiet
+        language: python
+        pass_filenames: false
+        always_run: true
+        additional_dependencies:
+          - pyyaml==6.0.4
+
+      - id: vscode-settings
+        name: vscode-settings
+        entry: python local/precommit/generate_vscode_settings.py --quiet
+        language: python
+        pass_filenames: false
+        always_run: true
+        additional_dependencies:
+          - pyyaml==6.0.4
+
+      - id: git-branch-name-guidelines
+        name: git-branch-name-guidelines
+        entry: python local/precommit/check_git_guidelines.py --check-branch
+        language: python
+        pass_filenames: false
+        always_run: true
+
+      - id: git-commit-message-guidelines
+        name: git-commit-message-guidelines
+        entry: python local/precommit/check_git_guidelines.py --check-commit-message
+        language: python
+        stages:
+          - commit-msg

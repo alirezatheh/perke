@@ -1,1 +1,0 @@
-punctuation_marks = 'ـ؟؛،'

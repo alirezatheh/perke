@@ -1,32 +1,22 @@
 ************
 Installation
 ************
-Perke is a Python package, which means you need to download and install Python
-from `python.org <https://www.python.org/downloads>`_ if you haven't already.
-Once you have Python installed, follow bellow steps:
+`perke` supports Python 3.11 through 3.13. Install it from PyPI:
 
-- The easiest way to install is from PyPI:
+.. code:: bash
 
-  .. code:: bash
+    pip install perke
 
-      pip install perke
+Alternatively, install directly from GitHub:
 
+.. code:: bash
 
-  Alternatively, you can install directly from GitHub:
+    pip install git+https://github.com/alirezatheh/perke.git
 
-  .. code:: bash
+`perke` uses Hazm's Persian POS tagger (`roshan-research/hazm-postagger` on
+Hugging Face Hub). The model downloads automatically into ``~/.cache/perke``
+(or ``$PERKE_CACHE_DIR``) on first use, or you can pre-fetch it explicitly:
 
-      pip install git+https://github.com/alirezatheh/perke.git
+.. code:: bash
 
-- Perke also requires a trained POS tagger model. We use
-  `hazm's <https://github.com/sobhe/hazm>`_ tagger model. You can download this
-  model using the following command:
-
-  .. code:: bash
-
-      python -m perke download
-
-  Alternatively, you can use another model with same tag names and structure,
-  and put it in the
-  `resources <https://github.com/alirezatheh/perke/tree/main/perke/resources>`_
-  directory.
+    perke download

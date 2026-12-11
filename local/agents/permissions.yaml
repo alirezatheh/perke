@@ -1,0 +1,42 @@
+# Commands coding agents may run without stopping to ask, and external paths
+# they may read.
+#
+# Each generator renders this into the shape its tool expects:
+# `.claude/settings.json` and `chat.tools.terminal.autoApprove` in
+# `.vscode/settings.json`.
+#
+# Entries are command prefixes, so `git log` also approves `git log --oneline`.
+# Only list commands that are safe to repeat and easy to undo.
+
+shell:
+  # Reading repository state.
+  - git status
+  - git diff
+  - git log
+  - git fetch
+  - git branch --show-current
+
+  # Recoverable working-tree operations.
+  - git stash
+  - git restore
+  - git add
+  - git commit -m '
+
+  # Read-only GitHub queries.
+  - gh pr list
+  - gh pr view
+
+  # Repository test, lint, and generator tooling.
+  - pre-commit
+  - .venv/bin/pre-commit
+  - pytest
+  - .venv/bin/pytest
+  - .venv/bin/mypy
+  - .venv/bin/perke
+  - .venv/bin/python local/devtools/diff_coverage.py
+  - .venv/bin/python local/devtools/complexity_report.py
+  - .venv/bin/python local/precommit/check_test_layout.py
+  - .venv/bin/python local/precommit/generate_agent_files.py
+  - .venv/bin/python local/precommit/generate_vscode_settings.py
+
+read: []

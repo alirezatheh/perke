@@ -1,0 +1,155 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "perke"
+version = "0.5.0"
+description = "Persian unsupervised graph-based keyphrase extraction with Clean Architecture, CQRS, CLI, and Persian RTL visualization tools"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.14"
+authors = [
+    { name = "Alireza Hosseini", email = "alirezatheh@gmail.com" },
+]
+keywords = [
+    "nlp",
+    "natural-language-processing",
+    "information-retrieval",
+    "computational-linguistics",
+    "persian-language",
+    "persian-nlp",
+    "persian",
+    "keyphrase-extraction",
+    "keyphrase-extractor",
+    "keyphrase",
+    "keyword-extraction",
+    "keyword-extractor",
+    "textrank",
+    "positionrank",
+    "topicrank",
+    "multipartiterank",
+    "visualization",
+    "matplotlib",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: Persian",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Text Processing",
+    "Topic :: Text Processing :: Indexing",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+dependencies = [
+    "arabic-reshaper>=3.0,<4",
+    "hazm>=0.12,<1",
+    "huggingface-hub>=0.25,<3",
+    "inject>=5.0,<6",
+    "matplotlib>=3.9,<4",
+    "networkx>=3.2,<4",
+    "nltk>=3.9,<4",
+    "numpy>=1.26,<3",
+    "python-bidi>=0.6,<1",
+    "scipy>=1.13,<2",
+    "typer>=0.12,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build==1.6.1",
+    "mypy==2.4.1",
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "radon==6.0.1",
+    "types-networkx==3.6.1.20261204",
+]
+docs = [
+    "docutils>=0.20,<1",
+    "furo>=2024.8,<2027",
+    "myst-parser>=3.0,<5",
+    "sphinx>=7.4,<10",
+    "sphinx-copybutton>=0.5,<1",
+]
+
+[project.scripts]
+perke = "perke.presentation.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/alirezatheh/perke"
+Documentation = "https://perke.readthedocs.io"
+Repository = "https://github.com/alirezatheh/perke"
+Issues = "https://github.com/alirezatheh/perke/issues"
+Changelog = "https://github.com/alirezatheh/perke/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/perke"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/perke",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/SECURITY.md",
+    "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+branch = true
+source = ["src/perke"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "@overload",
+    "if TYPE_CHECKING:",
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+files = ["src/perke"]
+
+[[tool.mypy.overrides]]
+module = [
+    "arabic_reshaper",
+    "bidi.*",
+    "hazm",
+    "hazm.*",
+    "huggingface_hub",
+    "huggingface_hub.*",
+    "inject",
+    "matplotlib",
+    "matplotlib.*",
+    "nltk",
+    "nltk.*",
+    "scipy",
+    "scipy.*",
+]
+ignore_missing_imports = true

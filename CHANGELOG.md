@@ -8,6 +8,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-04-20
+### Added
+- Added six publication-grade Persian RTL visualization tools (`plot_keyphrases`, `plot_graph`, `plot_topics`, `plot_positions`, `plot_model_comparison`, `plot_text_highlights`) with `light`/`dark` themes, `PlotStyle`, extractor `.plot_*()` convenience methods, and automatic `libraqm` vs `arabic-reshaper`/`python-bidi` RTL shaping detection.
+- Added high-level `extract_keyphrases(...)`, `compare_models(...)`, `download_resources(...)`, and `clear_resources(...)` facade helpers plus structured `ExtractionResult` and `ModelComparisonResult` models.
+- Added modern Typer CLI commands: `perke extract`, `perke compare`, `perke plot`, `perke demo`, `perke download`, and `perke clear`.
+- Added Python `3.12` and `3.13` support, strict `mypy` typing (`py.typed`), Hatchling `src/` packaging, OIDC trusted publishing workflow, and 100% line and branch test coverage.
+- Added `docs/architecture.md`, `docs/testing.md`, `examples/plotting_showcase.py`, and Persian RTL showcase figures under `docs/assets/`.
+
+### Changed
+- Refactored the codebase to a four-layer Clean Architecture (`domain/`, `application/`, `infrastructure/services/`, `presentation/`) with CQRS `Mediator` and `inject` dependency injection while keeping backwards-compatible `v0.4.x` import shims.
+- Migrated Hazm POS tagger model downloads to Hugging Face Hub (`roshan-research/hazm-postagger`) cached in `~/.cache/perke` (configurable via `PERKE_CACHE_DIR`).
+- Updated pre-commit hooks, CI workflows, and `CONTRIBUTING.md` to enforce Black preview, isort, Flake8 Google docstrings, Bandit, strict Mypy, test layout mirroring, and 4-second test time budgets.
+
+### Fixed
+- Fixed reversed `(weight, keyphrase)` unpacking and invalid keyword arguments (`window`, `maximum_word_number`) across the scripts in `examples/unsupervised/graph_based/`.
+
 ## [0.4.4] - 2023-06-25
 ### Added
 - Added
