@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
 ## [Unreleased]
+### Changed
+- Switched release automation to `.github/workflows/publish.yml` using `alirezatheh/auto-bump-versions@v2`, `alirezatheh/pypi-auto-publish@v2`, and `alirezatheh/github-auto-publish@v2` with `[tool.bumpver]` in `pyproject.toml`.
 
 ## [0.5.1] - 2026-12-11
 ### Changed
