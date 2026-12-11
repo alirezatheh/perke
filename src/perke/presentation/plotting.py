@@ -65,20 +65,36 @@ def plot_graph(
     seed: int = 42,
     output_path: str | Path | None = None,
     style: PlotStyle | None = None,
+    max_edges: int | None = None,
+    show_topic_members: bool = True,
 ) -> Figure:
-    """Render the keyphrase/co-occurrence/topic ranking graph in 2D.
+    """Render a model-aware 2D network plot of the ranking graph.
+
+    Automatically renders topic hubs with clustered candidates for TopicRank,
+    shaded k-partite topic partitions with alpha-boosted leads for
+    MultipartiteRank, position-bias colormaps for PositionRank, and
+    co-occurrence communities for TextRank and SingleRank.
 
     Args:
         result: Completed `ExtractionResult` containing `.graph`.
-        max_nodes: Maximum number of highest-scoring nodes to plot.
-        seed: Deterministic spring-layout seed.
+        max_nodes: Maximum number of nodes to plot.
+        seed: Deterministic force-directed layout seed.
         output_path: Optional destination file path to save the figure.
         style: Optional `PlotStyle` configuration.
+        max_edges: Optional hard cap on rendered inter-node edges.
+        show_topic_members: Whether TopicRank and MultipartiteRank expand
+            multi-member topics to display their candidate phrases.
 
     Returns:
         Rendered Matplotlib `Figure`.
     """
-    data = build_graph_network_plot_data(result=result, max_nodes=max_nodes, seed=seed)
+    data = build_graph_network_plot_data(
+        result=result,
+        max_nodes=max_nodes,
+        seed=seed,
+        max_edges=max_edges,
+        show_topic_members=show_topic_members,
+    )
     figure = get_mediator().send(
         RenderPlotCommand(
             data=data,

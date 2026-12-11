@@ -53,7 +53,7 @@ for phrase, weight in result.keyphrases:
 
 # Export publication-grade Persian RTL charts (light or dark theme)
 perke.plot_keyphrases(result, output_path="keyphrases.png")
-perke.plot_graph(result, max_nodes=14, output_path="graph.png")
+perke.plot_graph(result, max_nodes=18, output_path="graph.png")
 perke.plot_text_highlights(result, top_n=7, output_path="highlights.png")
 ```
 
@@ -92,30 +92,31 @@ extractor.plot_topics(output_path="multipartite-topics.png")
 ## Persian RTL Visual Gallery
 All figures below were generated directly by `perke` on [`examples/input.txt`](examples/input.txt):
 
-| Keyphrase Ranking Bar Chart                                                 | Multipartite Keyphrase Network                                          |
+| MultipartiteRank k-Partite Topic Network                                        | TopicRank Topic-Cluster Network                                        |
+|---------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| ![MultipartiteRank k-Partite Topic Network](docs/assets/graph-network-demo.png) | ![TopicRank Topic-Cluster Network](docs/assets/topic-network-demo.png) |
+
+| Keyphrase Ranking Bar Chart                                                 | Five-Model Comparison Heatmap                                           |
 |-----------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| ![MultipartiteRank Top Persian Keyphrases](docs/assets/keyphrases-demo.png) | ![MultipartiteRank Keyphrase Graph](docs/assets/graph-network-demo.png) |
+| ![MultipartiteRank Top Persian Keyphrases](docs/assets/keyphrases-demo.png) | ![Five-Model Comparison Heatmap](docs/assets/model-comparison-demo.png) |
 
-| Hierarchical Topic Clusters                                             | Five-Model Comparison Heatmap                                           |
-|-------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| ![TopicRank Hierarchical Clusters](docs/assets/topic-clusters-demo.png) | ![Five-Model Comparison Heatmap](docs/assets/model-comparison-demo.png) |
-
-### In-Context Persian RTL Highlighting
-![MultipartiteRank Keyphrases Highlighted in Persian Text](docs/assets/text-highlights-demo.png)
+| Hierarchical Topic Clusters                                             | In-Context Persian RTL Highlighting                                                              |
+|-------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| ![TopicRank Hierarchical Clusters](docs/assets/topic-clusters-demo.png) | ![MultipartiteRank Keyphrases Highlighted in Persian Text](docs/assets/text-highlights-demo.png) |
 
 ---
 
 ## Plotting Toolkit Reference
 Every plotting function returns a `matplotlib.figure.Figure`, optionally saves `.png`, `.svg`, or `.pdf` via `output_path`, and accepts `PlotStyle(theme="light" | "dark", figsize=..., dpi=..., title=..., font_family=...)`:
 
-| Function                       | Extractor Method     | CLI `--kind` | Visualization                                                   |
-|--------------------------------|----------------------|--------------|-----------------------------------------------------------------|
-| `plot_keyphrases(result)`      | `.plot_keyphrases()` | `keyphrases` | Horizontal ranked score bar chart with occurrence counts        |
-| `plot_graph(result)`           | `.plot_graph()`      | `graph`      | 2D co-occurrence, topic, or directed multipartite network graph |
-| `plot_topics(result)`          | `.plot_topics()`     | `topics`     | Hierarchical topic clusters with member phrase summaries        |
-| `plot_positions(result)`       | `.plot_positions()`  | `positions`  | Normalized document-position dispersion plot for top phrases    |
-| `plot_model_comparison(cmp)`   | —                    | `comparison` | Normalized score and rank heatmap across extraction models      |
-| `plot_text_highlights(result)` | `.plot_highlights()` | `highlights` | Native RTL Persian text stream with top keyphrases highlighted  |
+| Function                       | Extractor Method     | CLI `--kind` | Visualization                                                                                                     |
+|--------------------------------|----------------------|--------------|-------------------------------------------------------------------------------------------------------------------|
+| `plot_keyphrases(result)`      | `.plot_keyphrases()` | `keyphrases` | Horizontal ranked score bar chart with occurrence counts                                                          |
+| `plot_graph(result)`           | `.plot_graph()`      | `graph`      | Model-aware 2D network with shaded topic partitions, member phrases, position-bias colormap, and inspector legend |
+| `plot_topics(result)`          | `.plot_topics()`     | `topics`     | Hierarchical topic clusters with member phrase summaries                                                          |
+| `plot_positions(result)`       | `.plot_positions()`  | `positions`  | Normalized document-position dispersion plot for top phrases                                                      |
+| `plot_model_comparison(cmp)`   | —                    | `comparison` | Normalized score and rank heatmap across extraction models                                                        |
+| `plot_text_highlights(result)` | `.plot_highlights()` | `highlights` | Native RTL Persian text stream with top keyphrases highlighted                                                    |
 
 ---
 

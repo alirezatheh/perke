@@ -10,7 +10,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.5.0] - 2026-04-20
 ### Added
-- Added six publication-grade Persian RTL visualization tools (`plot_keyphrases`, `plot_graph`, `plot_topics`, `plot_positions`, `plot_model_comparison`, `plot_text_highlights`) with `light`/`dark` themes, `PlotStyle`, extractor `.plot_*()` convenience methods, and automatic `libraqm` vs `arabic-reshaper`/`python-bidi` RTL shaping detection.
+- Added six publication-grade Persian RTL visualization tools (`plot_keyphrases`, `plot_graph`, `plot_topics`, `plot_positions`, `plot_model_comparison`, `plot_text_highlights`) with `light`/`dark` themes, `PlotStyle`, extractor `.plot_*()` convenience methods, model-aware network rendering (shaded `TopicRank` topic clusters with member spokes, `MultipartiteRank` k-partite topic partitions with alpha-boosted leads, `PositionRank` personalized PageRank + position-bias colormap, and `TextRank`/`SingleRank` surface-form co-occurrence communities with inspector panels), and automatic `libraqm` vs `arabic-reshaper`/`python-bidi` RTL shaping detection.
 - Added high-level `extract_keyphrases(...)`, `compare_models(...)`, `download_resources(...)`, and `clear_resources(...)` facade helpers plus structured `ExtractionResult` and `ModelComparisonResult` models.
 - Added modern Typer CLI commands: `perke extract`, `perke compare`, `perke plot`, `perke demo`, `perke download`, and `perke clear`.
 - Added Python `3.12` and `3.13` support, strict `mypy` typing (`py.typed`), Hatchling `src/` packaging, OIDC trusted publishing workflow, and 100% line and branch test coverage.

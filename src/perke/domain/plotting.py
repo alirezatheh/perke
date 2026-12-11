@@ -2,7 +2,12 @@
 
 from dataclasses import dataclass
 
-from perke.domain.types import PlotTheme
+from perke.domain.types import (
+    GraphEdgeKind,
+    GraphMode,
+    GraphNodeKind,
+    PlotTheme,
+)
 
 
 @dataclass(frozen=True)
@@ -49,15 +54,30 @@ class GraphNodeView:
 
     Attributes:
         node_id: Raw graph node identifier.
-        label: Human-readable label shown on the plot.
+        label: Human-readable surface label shown on the plot.
         score: Node importance score used to size the node.
-        group: Integer cluster or community identifier for node coloring.
+        group: Zero-based visual cluster or community index for coloring.
+        kind: Semantic node role (`"word"`, `"candidate"`, `"topic"`, or
+            `"topic_member"`).
+        is_representative: Whether this node is a topic representative,
+            alpha-boosted lead candidate, or keyphrase anchor word.
+        topic_label: Optional compact topic badge (for example `"T1"`).
+        position_weight: Optional normalized early-document position weight
+            used by `PositionRank`.
+        frequency: Document occurrence count for this node.
+        degree: Degree of this node in the full ranking graph.
     """
 
     node_id: str
     label: str
     score: float
     group: int
+    kind: GraphNodeKind = "candidate"
+    is_representative: bool = False
+    topic_label: str | None = None
+    position_weight: float | None = None
+    frequency: int = 1
+    degree: int = 0
 
 
 @dataclass(frozen=True)
@@ -68,11 +88,43 @@ class GraphEdgeView:
         source: Source node identifier.
         target: Target node identifier.
         weight: Edge strength used for stroke width and opacity.
+        kind: Semantic edge role (`"cooccurrence"`, `"inter_topic"`,
+            `"topic_membership"`, or `"multipartite"`).
+        highlighted: Whether the edge is among the strongest emphasized links.
     """
 
     source: str
     target: str
     weight: float
+    kind: GraphEdgeKind = "cooccurrence"
+    highlighted: bool = False
+
+
+@dataclass(frozen=True)
+class GraphGroupView:
+    """Topic cluster or thematic word community rendered on a network plot.
+
+    Attributes:
+        group_id: Zero-based visual group index aligned with node `group`.
+        badge: Short badge identifier such as `"T1"` or `"C1"`.
+        title: Primary representative phrase or hub word of the group.
+        score: Aggregate or lead importance score for the group.
+        member_labels: Ordered member surface phrases or words in the group.
+        node_ids: Displayed node identifiers belonging to this group.
+        total_members: Full count of members in the underlying cluster.
+        center: Pre-computed 2D center `(x, y)` of the enclosing zone.
+        radius: Pre-computed visual radius of the enclosing zone.
+    """
+
+    group_id: int
+    badge: str
+    title: str
+    score: float
+    member_labels: tuple[str, ...]
+    node_ids: tuple[str, ...]
+    total_members: int
+    center: tuple[float, float]
+    radius: float
 
 
 @dataclass(frozen=True)
@@ -86,6 +138,13 @@ class GraphNetworkPlotData:
         edges: Edges connecting nodes in `nodes`.
         positions: Pre-computed 2D layout `(x, y)` coordinates per `node_id`.
         title: Default chart title.
+        mode: Model-specific network visualization mode.
+        groups: Ordered topic clusters or co-occurrence communities.
+        subtitle: Concise description of the graph's visual encoding.
+        total_graph_nodes: Total vertices in the full extraction graph.
+        total_graph_edges: Total edges in the full extraction graph.
+        total_topics: Total topics discovered (0 for word-graph models).
+        top_keyphrases: Top extracted `(phrase, weight)` pairs for context.
     """
 
     model_name: str
@@ -94,6 +153,13 @@ class GraphNetworkPlotData:
     edges: tuple[GraphEdgeView, ...]
     positions: dict[str, tuple[float, float]]
     title: str
+    mode: GraphMode = "word_cooccurrence"
+    groups: tuple[GraphGroupView, ...] = ()
+    subtitle: str = ""
+    total_graph_nodes: int = 0
+    total_graph_edges: int = 0
+    total_topics: int = 0
+    top_keyphrases: tuple[tuple[str, float], ...] = ()
 
 
 @dataclass(frozen=True)

@@ -113,7 +113,7 @@ def _render_single_result_plot(
     elif plot_kind == "graph":
         plot_graph(
             result=result,
-            max_nodes=max(top_n, 15),
+            max_nodes=max(top_n, 18),
             output_path=output_path,
             style=style,
         )
@@ -469,7 +469,7 @@ def demo(
         graph_path = output_dir / "graph.png"
         highlights_path = output_dir / "highlights.png"
         plot_keyphrases(result=result, top_n=8, output_path=bar_path, style=style)
-        plot_graph(result=result, max_nodes=12, output_path=graph_path, style=style)
+        plot_graph(result=result, max_nodes=18, output_path=graph_path, style=style)
         plot_text_highlights(
             result=result, top_n=6, output_path=highlights_path, style=style
         )

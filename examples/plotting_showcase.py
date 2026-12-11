@@ -26,10 +26,21 @@ def main() -> None:
         model="multipartite_rank",
         top_n=10,
     )
+    topic_result = extract_keyphrases(
+        input_filepath,
+        model="topic_rank",
+        top_n=10,
+    )
     comparison = compare_models(input_filepath, top_n=8)
 
     plot_keyphrases(result, output_path=output_dir / "keyphrases.png", style=style)
-    plot_graph(result, max_nodes=14, output_path=output_dir / "graph.png", style=style)
+    plot_graph(result, max_nodes=18, output_path=output_dir / "graph.png", style=style)
+    plot_graph(
+        topic_result,
+        max_nodes=18,
+        output_path=output_dir / "topic_graph.png",
+        style=style,
+    )
     plot_topics(
         result, max_topics=8, output_path=output_dir / "topics.png", style=style
     )
@@ -45,7 +56,7 @@ def main() -> None:
         output_path=output_dir / "highlights.png",
         style=style,
     )
-    print(f"Exported 6 Persian RTL visualizations to {output_dir}")
+    print(f"Exported 7 Persian RTL visualizations to {output_dir}")
 
 
 if __name__ == "__main__":

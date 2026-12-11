@@ -31,6 +31,19 @@ PlotKind = Literal[
     "highlights",
 ]
 PlotTheme = Literal["light", "dark"]
+GraphMode = Literal[
+    "word_cooccurrence",
+    "position_biased",
+    "topic_graph",
+    "multipartite",
+]
+GraphNodeKind = Literal["word", "candidate", "topic", "topic_member"]
+GraphEdgeKind = Literal[
+    "cooccurrence",
+    "inter_topic",
+    "topic_membership",
+    "multipartite",
+]
 
 PERSIAN_PUNCTUATION_MARKS: str = "ـ؟؛،"
 

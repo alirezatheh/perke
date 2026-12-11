@@ -385,6 +385,8 @@ class Extractor:
         seed: int = 42,
         output_path: str | Path | None = None,
         style: PlotStyle | None = None,
+        max_edges: int | None = None,
+        show_topic_members: bool = True,
     ) -> Figure:
         """Render this extractor's word, topic, or multipartite graph."""
         return plot_graph(
@@ -393,6 +395,8 @@ class Extractor:
             seed=seed,
             output_path=output_path,
             style=style,
+            max_edges=max_edges,
+            show_topic_members=show_topic_members,
         )
 
     def plot_topics(

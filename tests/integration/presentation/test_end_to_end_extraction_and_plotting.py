@@ -91,6 +91,26 @@ def test_high_level_comparison_and_all_six_persian_rtl_plots(tmp_path: Path) -> 
             tmp_path / "graph.png",
         ),
         (
+            plot_graph(
+                comparison.results["topic_rank"],
+                max_nodes=14,
+                max_edges=18,
+                show_topic_members=True,
+                output_path=tmp_path / "topic_graph.png",
+                style=fast_style,
+            ),
+            tmp_path / "topic_graph.png",
+        ),
+        (
+            plot_graph(
+                comparison.results["position_rank"],
+                max_nodes=12,
+                output_path=tmp_path / "position_graph.png",
+                style=fast_style,
+            ),
+            tmp_path / "position_graph.png",
+        ),
+        (
             plot_topics(result, output_path=tmp_path / "topics.png", style=fast_style),
             tmp_path / "topics.png",
         ),
