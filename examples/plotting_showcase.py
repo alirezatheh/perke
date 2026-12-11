@@ -19,7 +19,7 @@ def main() -> None:
     """Extract Persian keyphrases and export all six RTL plots."""
     input_filepath = Path(__file__).parent / "input.txt"
     output_dir = Path(__file__).parent / "plots"
-    style = PlotStyle(theme="light", dpi=180)
+    style = PlotStyle(theme="dark", dpi=180)
 
     result = extract_keyphrases(
         input_filepath,

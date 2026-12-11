@@ -1,7 +1,7 @@
 ************
 Installation
 ************
-`perke` supports Python 3.11 through 3.13. Install it from PyPI:
+`perke` supports Python 3.12 through 3.13. Install it from PyPI:
 
 .. code:: bash
 

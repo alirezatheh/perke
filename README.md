@@ -23,7 +23,7 @@
 ---
 
 ## Installation
-Install from PyPI (supports Python 3.11–3.13):
+Install from PyPI (supports Python 3.12–3.13, matching `hazm`):
 
 ```bash
 pip install perke

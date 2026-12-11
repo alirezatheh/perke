@@ -38,13 +38,13 @@ Run the formatter directly after editing docs:
 ---
 
 ## Python Guidelines
-`perke` supports Python 3.11 through 3.13, with `3.13` pinned in `.python-version` as the default local development and lint runtime (constrained by `hazm`'s upper Python bound `<3.14`).
+`perke` supports Python 3.12 through 3.13, with `3.13` pinned in `.python-version` as the default local development and lint runtime (constrained by `hazm`'s runtime bounds `>=3.12,<3.14`).
 
 ### Formatting and Linting
 - Format Python code with `black --preview --enable-unstable-feature=string_processing`.
 - Sort imports with `isort --profile=black --project=perke`.
 - Lint with `flake8` including `flake8-docstrings` (`--docstring-convention=google`, `--max-doc-length=79`) and `flake8-annotations`.
-- Type-check `src/perke` with `mypy` in strict mode (targeting Python 3.11 compatibility).
+- Type-check `src/perke` with `mypy` in strict mode (targeting Python 3.12 compatibility).
 - Run static security analysis with `bandit --severity-level=all --confidence-level=all` (excluding `tests/`). Avoid `assert` in non-test source code; validate invariants with explicit checks and exceptions instead.
 
 ### Imports and Language Rules

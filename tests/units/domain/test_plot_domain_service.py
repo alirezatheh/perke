@@ -343,6 +343,47 @@ def test_build_model_comparison_plot_data_success_zero_weights_and_errors(
     zero_data = build_model_comparison_plot_data(zero_comparison, top_n=3)
     assert zero_data.scores == ((0.0,),)
 
+    # Ensure active models whose top phrases are crowded out by multi-model
+    # consensus still receive guaranteed rows (including shared additions).
+    crowded = ModelComparisonResult(
+        results={
+            "text_rank": ExtractionResult(
+                "text_rank",
+                [("الف", 1.0), ("ب", 0.9), ("پ", 0.8), ("ت", 0.7)],
+                {},
+                [],
+            ),
+            "single_rank": ExtractionResult(
+                "single_rank",
+                [("الف", 1.0), ("ب", 0.9), ("پ", 0.8), ("ت", 0.7)],
+                {},
+                [],
+            ),
+            "topic_rank": ExtractionResult(
+                "topic_rank",
+                [("الف", 1.0), ("ب", 0.9), ("پ", 0.8), ("ت", 0.7)],
+                {},
+                [],
+            ),
+            "position_rank": ExtractionResult(
+                "position_rank",
+                [("منحصربه‌فرد", 1.0), ("ویژه یک", 0.8)],
+                {},
+                [],
+            ),
+            "multipartite_rank": ExtractionResult(
+                "multipartite_rank",
+                [("منحصربه‌فرد", 1.0), ("ویژه دو", 0.7)],
+                {},
+                [],
+            ),
+        },
+        top_n=4,
+    )
+    crowded_data = build_model_comparison_plot_data(crowded, top_n=4)
+    assert "منحصربه‌فرد" in crowded_data.phrases
+    assert len(crowded_data.phrases) == 4
+
     with pytest.raises(PlotError):
         build_model_comparison_plot_data(ModelComparisonResult(results={}, top_n=5))
 

@@ -256,6 +256,34 @@ def test_plotter_handles_undirected_zero_weights_and_edge_cases() -> None:
     )
     plt.close(plotter.render_text_highlights(hl_data, style=style))
 
+    # Opening bracket carried cleanly across line wrap + legend width break.
+    wrap_tokens = tuple(
+        [HighlightToken(text="پردازش", score=0.0, phrase=None)] * 6
+        + [
+            HighlightToken(text="(", score=0.0, phrase=None),
+            HighlightToken(
+                text="کلیدواژه طولانی برای شکستن خط",
+                score=0.9,
+                phrase="کلیدواژه طولانی برای شکستن خط",
+            ),
+            HighlightToken(text=")", score=0.0, phrase=None),
+        ]
+    )
+    narrow_hl = TextHighlightPlotData(
+        model_name="text_rank",
+        tokens=wrap_tokens,
+        legend_phrases=(
+            ("عبارت کلیدی اول بسیار طولانی", 0.9),
+            ("عبارت کلیدی دوم بسیار طولانی", 0.8),
+            ("عبارت کلیدی سوم بسیار طولانی", 0.7),
+            ("عبارت کلیدی چهارم بسیار طولانی", 0.6),
+            ("عبارت کلیدی پنجم بسیار طولانی", 0.5),
+        ),
+        title="برجسته‌سازی فشرده",
+    )
+    narrow_style = PlotStyle(theme="dark", dpi=96, figsize=(5.2, 4.0))
+    plt.close(plotter.render_text_highlights(narrow_hl, style=narrow_style))
+
 
 def test_plotter_network_specialized_edge_cases() -> None:
     """Exercise membership-only, pill budget, repulsion, and panel edges."""

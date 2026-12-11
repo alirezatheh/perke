@@ -1127,6 +1127,46 @@ def build_position_distribution_plot_data(
     )
 
 
+def _select_comparison_phrases(
+    model_names: tuple[str, ...],
+    per_model_rank: dict[str, dict[str, int]],
+    aggregate_scores: dict[str, float],
+    top_n: int,
+) -> list[str]:
+    """Select up to `top_n` phrases ensuring active models are represented."""
+    ordered = sorted(
+        aggregate_scores,
+        key=lambda phrase: (
+            sum(1 for model in model_names if phrase in per_model_rank[model]),
+            aggregate_scores[phrase],
+        ),
+        reverse=True,
+    )
+    selected = ordered[:top_n]
+    missing_models = [
+        model
+        for model in model_names
+        if per_model_rank[model]
+        and not any(phrase in per_model_rank[model] for phrase in selected)
+    ]
+    if not missing_models or top_n <= len(missing_models):
+        return selected
+
+    additions: list[str] = []
+    slots_per_model = 2 if top_n >= len(missing_models) * 2 + 2 else 1
+    for model in missing_models:
+        ranked = sorted(
+            per_model_rank[model],
+            key=lambda phrase: per_model_rank[model][phrase],
+        )
+        for phrase in ranked[:slots_per_model]:
+            if phrase not in additions:
+                additions.append(phrase)
+
+    keep_count = max(top_n - len(additions), 0)
+    return selected[:keep_count] + additions[: top_n - keep_count]
+
+
 def build_model_comparison_plot_data(
     comparison: ModelComparisonResult,
     top_n: int = 10,
@@ -1171,14 +1211,12 @@ def build_model_comparison_plot_data(
             "Cannot build comparison plot: all models returned zero keyphrases."
         )
 
-    ranked_phrases = sorted(
-        aggregate_scores,
-        key=lambda phrase: (
-            sum(1 for model in model_names if phrase in per_model_rank[model]),
-            aggregate_scores[phrase],
-        ),
-        reverse=True,
-    )[:top_n]
+    ranked_phrases = _select_comparison_phrases(
+        model_names=model_names,
+        per_model_rank=per_model_rank,
+        aggregate_scores=aggregate_scores,
+        top_n=top_n,
+    )
 
     scores = tuple(
         tuple(per_model_norm[model].get(phrase, 0.0) for model in model_names)
