@@ -1,11 +1,11 @@
 # perke
 
-![perke — Graph-Based Persian Keyphrase Extraction & RTL Visualization](docs/assets/social-preview.png)
+![perke — Graph-Based Persian Keyphrase Extraction & RTL Visualization](https://raw.githubusercontent.com/alirezatheh/perke/main/docs/assets/social-preview.png)
 
 [![CI](https://github.com/alirezatheh/perke/actions/workflows/ci.yml/badge.svg)](https://github.com/alirezatheh/perke/actions/workflows/ci.yml)
 [![PyPI Version](https://img.shields.io/pypi/v/perke)](https://pypi.org/project/perke/)
 [![Python Versions](https://img.shields.io/pypi/pyversions/perke)](https://pypi.org/project/perke/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](https://github.com/alirezatheh/perke/blob/main/LICENSE)
 [![Documentation Status](https://readthedocs.org/projects/perke/badge/?version=stable)](https://perke.readthedocs.io/en/stable/?badge=stable)
 
 `perke` is an unsupervised Persian keyphrase extraction and native RTL visualization toolkit for Python. It implements five classic graph-based extraction models (`TextRank`, `SingleRank`, `TopicRank`, `PositionRank`, and `MultipartiteRank`) behind a Clean Architecture + CQRS pipeline, automatic Hugging Face Hub POS tagger management, a modern CLI, and six publication-grade Persian RTL plotting tools.
@@ -90,19 +90,19 @@ extractor.plot_topics(output_path="multipartite-topics.png")
 ---
 
 ## Persian RTL Visual Gallery
-All figures below were generated directly by `perke` on [`examples/input.txt`](examples/input.txt):
+All figures below were generated directly by `perke` on [`examples/input.txt`](https://github.com/alirezatheh/perke/blob/main/examples/input.txt):
 
-| MultipartiteRank k-Partite Topic Network                                        | TopicRank Topic-Cluster Network                                        |
-|---------------------------------------------------------------------------------|------------------------------------------------------------------------|
-| ![MultipartiteRank k-Partite Topic Network](docs/assets/graph-network-demo.png) | ![TopicRank Topic-Cluster Network](docs/assets/topic-network-demo.png) |
+| MultipartiteRank k-Partite Topic Network                                                                                                 | TopicRank Topic-Cluster Network                                                                                                 |
+|------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| ![MultipartiteRank k-Partite Topic Network](https://raw.githubusercontent.com/alirezatheh/perke/main/docs/assets/graph-network-demo.png) | ![TopicRank Topic-Cluster Network](https://raw.githubusercontent.com/alirezatheh/perke/main/docs/assets/topic-network-demo.png) |
 
-| Keyphrase Ranking Bar Chart                                                 | Five-Model Comparison Heatmap                                           |
-|-----------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| ![MultipartiteRank Top Persian Keyphrases](docs/assets/keyphrases-demo.png) | ![Five-Model Comparison Heatmap](docs/assets/model-comparison-demo.png) |
+| Keyphrase Ranking Bar Chart                                                                                                          | Five-Model Comparison Heatmap                                                                                                    |
+|--------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| ![MultipartiteRank Top Persian Keyphrases](https://raw.githubusercontent.com/alirezatheh/perke/main/docs/assets/keyphrases-demo.png) | ![Five-Model Comparison Heatmap](https://raw.githubusercontent.com/alirezatheh/perke/main/docs/assets/model-comparison-demo.png) |
 
-| Hierarchical Topic Clusters                                             | In-Context Persian RTL Highlighting                                                              |
-|-------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
-| ![TopicRank Hierarchical Clusters](docs/assets/topic-clusters-demo.png) | ![MultipartiteRank Keyphrases Highlighted in Persian Text](docs/assets/text-highlights-demo.png) |
+| Hierarchical Topic Clusters                                                                                                      | In-Context Persian RTL Highlighting                                                                                                                       |
+|----------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ![TopicRank Hierarchical Clusters](https://raw.githubusercontent.com/alirezatheh/perke/main/docs/assets/topic-clusters-demo.png) | ![MultipartiteRank Keyphrases Highlighted in Persian Text](https://raw.githubusercontent.com/alirezatheh/perke/main/docs/assets/text-highlights-demo.png) |
 
 ---
 
@@ -159,10 +159,10 @@ perke clear
 ---
 
 ## Architecture and Documentation
-- [Software Architecture](docs/architecture.md) — Four-layer Clean Architecture (`domain/`, `application/`, `infrastructure/`, `presentation/`), CQRS `Mediator`, and `inject` DI.
-- [Testing Guide](docs/testing.md) — TDD workflow, 100% line and branch coverage, mirrored layout, and 4-second per-test time budgets.
-- [Contributing Guide](CONTRIBUTING.md) — Formatting, linting, docstring, git, and pre-commit conventions.
-- [Examples](examples/) — Runnable scripts for every extraction model plus [`examples/plotting_showcase.py`](examples/plotting_showcase.py).
+- [Software Architecture](https://github.com/alirezatheh/perke/blob/main/docs/architecture.md) — Four-layer Clean Architecture (`domain/`, `application/`, `infrastructure/`, `presentation/`), CQRS `Mediator`, and `inject` DI.
+- [Testing Guide](https://github.com/alirezatheh/perke/blob/main/docs/testing.md) — TDD workflow, 100% line and branch coverage, mirrored layout, and 4-second per-test time budgets.
+- [Contributing Guide](https://github.com/alirezatheh/perke/blob/main/CONTRIBUTING.md) — Formatting, linting, docstring, git, and pre-commit conventions.
+- [Examples](https://github.com/alirezatheh/perke/tree/main/examples) — Runnable scripts for every extraction model plus [`examples/plotting_showcase.py`](https://github.com/alirezatheh/perke/blob/main/examples/plotting_showcase.py).
 - [Read the Docs](https://perke.readthedocs.io) — Sphinx API documentation.
 
 ---

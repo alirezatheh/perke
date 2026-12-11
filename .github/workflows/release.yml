@@ -37,9 +37,6 @@ jobs:
   publish-pypi:
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: pypi
-      url: https://pypi.org/p/perke
     permissions:
       id-token: write
     steps:
@@ -48,8 +45,10 @@ jobs:
         with:
           name: dist
           path: dist/
-      - name: Publish to PyPI via Trusted Publishing
+      - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
 
   github-release:
     needs: publish-pypi
