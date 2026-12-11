@@ -27,18 +27,24 @@ def test_hazm_preprocessor_handles_empty_inputs_stopwords_and_invalid_normalizat
 
     assert preprocessor.preprocess("   ") == []
 
+    fake_sent_tokenizer = MagicMock()
+    fake_sent_tokenizer.tokenize.return_value = ["   "]
+    fake_word_tokenizer = MagicMock()
+    fake_word_tokenizer.tokenize.return_value = []
     with (
         patch(
-            "perke.infrastructure.services.hazm_text_preprocessor.sent_tokenize",
-            return_value=["   "],
+            "perke.infrastructure.services.hazm_text_preprocessor.SentenceTokenizer",
+            return_value=fake_sent_tokenizer,
         ),
         patch(
-            "perke.infrastructure.services.hazm_text_preprocessor.word_tokenize",
-            return_value=[],
+            "perke.infrastructure.services.hazm_text_preprocessor.WordTokenizer",
+            return_value=fake_word_tokenizer,
         ),
     ):
         assert preprocessor.preprocess("متن") == []
 
+    fake_sent_tokenizer.tokenize.return_value = ["پردازش"]
+    fake_word_tokenizer.tokenize.return_value = ["پردازش"]
     fake_tagger = MagicMock()
     fake_tagger.tag_sents.return_value = [[("پردازش", "NOUN")]]
     with (
@@ -65,18 +71,23 @@ def test_hazm_preprocessor_supports_all_normalization_methods_and_caching(
         [("پردازش", "NOUN"), ("زبان", "NOUN"), ("طبیعی", "ADJ")],
     ]
 
+    fake_sent_tokenizer = MagicMock()
+    fake_sent_tokenizer.tokenize.return_value = ["پردازش زبان طبیعی"]
+    fake_word_tokenizer = MagicMock()
+    fake_word_tokenizer.tokenize.return_value = ["پردازش", "زبان", "طبیعی"]
+
     with (
         patch(
             "perke.infrastructure.services.hazm_text_preprocessor.POSTagger",
             return_value=fake_tagger,
         ) as mock_pos_tagger,
         patch(
-            "perke.infrastructure.services.hazm_text_preprocessor.sent_tokenize",
-            return_value=["پردازش زبان طبیعی"],
+            "perke.infrastructure.services.hazm_text_preprocessor.SentenceTokenizer",
+            return_value=fake_sent_tokenizer,
         ),
         patch(
-            "perke.infrastructure.services.hazm_text_preprocessor.word_tokenize",
-            return_value=["پردازش", "زبان", "طبیعی"],
+            "perke.infrastructure.services.hazm_text_preprocessor.WordTokenizer",
+            return_value=fake_word_tokenizer,
         ),
     ):
         preprocessor = HazmTextPreprocessor(resource_manager=manager)

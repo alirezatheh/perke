@@ -7,9 +7,9 @@ from hazm import (
     Lemmatizer,
     Normalizer,
     POSTagger,
+    SentenceTokenizer,
     Stemmer,
-    sent_tokenize,
-    word_tokenize,
+    WordTokenizer,
 )
 from hazm.utils import stopwords_list
 
@@ -31,11 +31,31 @@ class HazmTextPreprocessor(ITextPreprocessor):
             resource_manager: Service providing the local POS tagger model.
         """
         self._resource_manager = resource_manager
-        self._normalizer = Normalizer()
-        self._stemmer = Stemmer()
-        self._lemmatizer = Lemmatizer()
+        self._normalizer: Normalizer | None = None
+        self._sentence_tokenizer: SentenceTokenizer | None = None
+        self._word_tokenizer: WordTokenizer | None = None
+        self._stemmer: Stemmer | None = None
+        self._lemmatizer: Lemmatizer | None = None
         self._taggers: dict[tuple[Path, bool], POSTagger] = {}
         self._default_stopwords: frozenset[str] | None = None
+
+    def _get_tokenizers(
+        self,
+    ) -> tuple[Normalizer, SentenceTokenizer, WordTokenizer]:
+        """Return lazily initialized Hazm normalizer and tokenizers."""
+        if (
+            self._normalizer is None
+            or self._sentence_tokenizer is None
+            or self._word_tokenizer is None
+        ):
+            self._normalizer = Normalizer()
+            self._sentence_tokenizer = SentenceTokenizer()
+            self._word_tokenizer = WordTokenizer()
+        return (
+            self._normalizer,
+            self._sentence_tokenizer,
+            self._word_tokenizer,
+        )
 
     def _get_tagger(self, universal_pos_tags: bool) -> POSTagger:
         """Return a cached Hazm `POSTagger` for `universal_pos_tags`."""
@@ -55,8 +75,12 @@ class HazmTextPreprocessor(ITextPreprocessor):
     ) -> list[str]:
         """Apply optional Persian stemming or lemmatization to `words`."""
         if normalization_method == "stemming":
+            if self._stemmer is None:
+                self._stemmer = Stemmer()
             return [str(self._stemmer.stem(word)) for word in words]
         if normalization_method == "lemmatization":
+            if self._lemmatizer is None:
+                self._lemmatizer = Lemmatizer()
             return [str(self._lemmatizer.lemmatize(word)) for word in words]
         if normalization_method is None:
             return list(words)
@@ -74,10 +98,11 @@ class HazmTextPreprocessor(ITextPreprocessor):
         if not text.strip():
             return []
 
-        normalized_text = str(self._normalizer.normalize(text))
+        normalizer, sentence_tokenizer, word_tokenizer = self._get_tokenizers()
+        normalized_text = str(normalizer.normalize(text))
         tokenized_sentences = [
-            [str(token) for token in word_tokenize(sentence)]
-            for sentence in sent_tokenize(normalized_text)
+            [str(token) for token in word_tokenizer.tokenize(sentence)]
+            for sentence in sentence_tokenizer.tokenize(normalized_text)
         ]
         non_empty_sentences = [tokens for tokens in tokenized_sentences if tokens]
         if not non_empty_sentences:
