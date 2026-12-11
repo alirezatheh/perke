@@ -1,14 +1,17 @@
 ***************
-Getting started
+Getting Started
 ***************
-If you are new to Perke, this is the place to begin. Currently, Perke
-implements graph-based models. Let’s see a longer example to learn how to use
-these models.
+If you are new to `perke`, start with either the one-call extraction and
+plotting showcase or the classic four-step graph extractor API.
 
-.. admonition:: Example
+.. admonition:: One-Call Extraction and Persian RTL Plotting
+
+    .. literalinclude:: ../examples/plotting_showcase.py
+
+.. admonition:: Classic Step-by-Step Extractor API
 
     .. literalinclude:: ../examples/unsupervised/graph_based/single_rank.py
 
-For other models, see the
+For all five models, see the
 `examples <https://github.com/alirezatheh/perke/tree/main/examples>`_
 directory.

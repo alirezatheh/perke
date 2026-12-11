@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: ".python-version"
+      - name: Install package and lint dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Run pre-commit hooks
+        env:
+          SKIP: no-commit-to-branch,agent-files,vscode-settings
+        run: pre-commit run --all-files --show-diff-on-failure
+      - name: Type check with mypy
+        run: mypy src/perke
+      - name: Generate cyclomatic complexity report
+        run: >-
+          python local/devtools/complexity_report.py --output .complexity-report
+          && rm -rf .complexity-report
+      - name: Build wheel and sdist
+        run: python -m build --outdir dist && rm -rf dist
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Download POS tagger model
+        run: perke download
+      - name: Run pytest with coverage and test budget
+        run: >-
+          pytest --cov --cov-report=term-missing
+          --cov-fail-under=100 --enforce-test-budget
+      - name: Smoke-test CLI demo
+        run: perke demo

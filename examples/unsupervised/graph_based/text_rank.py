@@ -1,24 +1,28 @@
+"""Example demonstrating Persian keyphrase extraction with `TextRank`."""
+
 from pathlib import Path
 
-from perke.unsupervised.graph_based import TextRank
+from perke import TextRank
 
-# Define the set of valid part of speech tags to occur in the model.
-valid_pos_tags = {'NOUN', 'ADJ'}
+# Define valid universal part-of-speech tags to include in the word graph.
+valid_pos_tags = {"NOUN", "ADJ"}
 
 # 1. Create a TextRank extractor.
 extractor = TextRank(valid_pos_tags=valid_pos_tags)
 
-# 2. Load the text.
-input_filepath = Path(__file__).parent.parent.parent / 'input.txt'
-extractor.load_text(input=input_filepath, word_normalization_method=None)
+# 2. Load and preprocess the Persian text.
+input_filepath = Path(__file__).parent.parent.parent / "input.txt"
+extractor.load_text(
+    input=input_filepath,
+    word_normalization_method="stemming",
+    universal_pos_tags=True,
+)
 
-# 3. Build the graph representation of the text and weight the
-#    words. Keyphrase candidates are composed of the 33 percent
-#    highest weighted words.
+# 3. Build the co-occurrence word graph and weight candidates from the top
+#    33% highest-ranked words.
 extractor.weight_candidates(window_size=2, top_t_percent=0.33)
 
-# 4. Get the 10 highest weighted candidates as keyphrases.
+# 4. Print the 10 highest-weighted Persian keyphrases.
 keyphrases = extractor.get_n_best(n=10)
-
-for i, (weight, keyphrase) in enumerate(keyphrases):
-    print(f'{i+1}.\t{keyphrase}, \t{weight}')
+for rank, (keyphrase, weight) in enumerate(keyphrases, start=1):
+    print(f"{rank:>2}.\t{keyphrase}\t({weight:.4f})")

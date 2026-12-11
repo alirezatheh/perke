@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report an unexpected error, wrong extraction/plot result, or regression in perke
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Paste a minimal Persian input, Python snippet, or CLI command that reproduces the issue.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Environment
+      description: "perke version, hazm version, Python version, and OS (e.g. perke 0.5.0, Python 3.13, Linux)."
+    validations:
+      required: true

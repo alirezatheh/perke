@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest a keyphrase model, Persian NLP backend, plot tool, or CLI improvement for perke
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe the workflow gap or real-world Persian NLP problem you are hitting.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or behavior
+      description: Sketch how you would expect to call or configure this in perke.
+    validations:
+      required: false

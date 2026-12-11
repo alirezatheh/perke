@@ -1,13 +1,16 @@
 *********************
-Perke's Documentation
+perke Documentation
 *********************
-Perke is a Python keyphrase extraction package for Persian language. It
-provides an end-to-end keyphrase extraction pipeline in which each component
-can be easily modified or extended to develop new models.
+`perke` is an unsupervised Persian keyphrase extraction and native RTL
+visualization toolkit for Python. It implements five graph-based extraction
+models (`TextRank`, `SingleRank`, `TopicRank`, `PositionRank`, and
+`MultipartiteRank`) behind a four-layer Clean Architecture and CQRS pipeline,
+paired with six publication-grade Persian RTL plotting tools and a modern CLI.
 
 Next Steps
 ----------
-If you want to learn about how to use Perke, check out the following resources:
+If you want to learn about how to use or contribute to `perke`, check out the
+following resources:
 
 .. toctree::
     :maxdepth: 1
@@ -15,6 +18,8 @@ If you want to learn about how to use Perke, check out the following resources:
     install
     getting_started
     reference/index
+    architecture
+    testing
 
 .. toctree::
     :caption: Project

@@ -1,8 +1,8 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
-  - name: Questions about Perke
-    url: https://github.com/alirezatheh/perke/discussions/new?category=q-a
-    about: Ask questions about usage of Perke.
-  - name: Discussions and Ideas
-    url: https://github.com/alirezatheh/perke/discussions
-    about: Talk about new algorithms, models, show your latest application of Perke.
+  - name: Architecture and Testing Docs
+    url: https://github.com/alirezatheh/perke/tree/main/docs
+    about: Read architecture boundaries and testing guidelines before opening a PR.
+  - name: Read the Docs
+    url: https://perke.readthedocs.io
+    about: Browse full API documentation and examples.
