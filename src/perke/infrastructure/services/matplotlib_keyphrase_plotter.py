@@ -1320,7 +1320,7 @@ def _draw_topic_inspector_panel(
         axes.text(
             panel_w - pad_x - 0.14,
             card_y + card_h * 0.68,
-            shape_persian_text(_truncate_label(group.title, 22)),
+            shape_persian_text(_truncate_label(group.title, 28)),
             fontfamily=font_family,
             fontsize=9.2,
             fontweight="semibold",
@@ -1788,7 +1788,7 @@ def _draw_highlight_legend_bar(
     """Draw a sleek compact RTL legend strip of top highlighted phrases."""
     pill_h = 0.30
     cursor_x = card_w - 0.22
-    for phrase, weight in data.legend_phrases[:5]:
+    for phrase, weight in data.legend_phrases:
         shaped = shape_persian_text(_truncate_label(phrase, 24))
         score_text = f"{weight:.2f}"
         text_w = _measure_text_inches(canvas, shaped, font_family, 8.6, dpi, "semibold")

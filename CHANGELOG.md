@@ -8,6 +8,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-11
+### Changed
+- Fixed Persian orthography (ezafe hamza and ZWNJ spacing) in `examples/input.txt` and regenerated all six `docs/assets/*-demo.png` showcase figures.
+- Widened network topic-inspector title truncation (22 -> 28 characters) and allowed the RTL highlight legend bar to display all fitting keyphrase pills instead of capping at 5.
+
 ## [0.5.0] - 2026-12-11
 ### Added
 - Added six publication-grade Persian RTL visualization tools (`plot_keyphrases`, `plot_graph`, `plot_topics`, `plot_positions`, `plot_model_comparison`, `plot_text_highlights`) with `light`/`dark` themes, `PlotStyle`, extractor `.plot_*()` convenience methods, model-aware network rendering (shaded `TopicRank` topic clusters with member spokes, `MultipartiteRank` k-partite topic partitions with alpha-boosted leads, `PositionRank` personalized PageRank + position-bias colormap, and `TextRank`/`SingleRank` surface-form co-occurrence communities with inspector panels), and automatic `libraqm` vs `arabic-reshaper`/`python-bidi` RTL shaping detection.
@@ -89,7 +94,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - First version of CLI added
 
 
-[Unreleased]: https://github.com/alirezatheh/perke/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/alirezatheh/perke/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/alirezatheh/perke/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/alirezatheh/perke/compare/v0.4.4...v0.5.0
 [0.4.4]: https://github.com/alirezatheh/perke/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/alirezatheh/perke/compare/v0.4.2...v0.4.3
