@@ -8,10 +8,11 @@
 [![Python Versions](https://img.shields.io/pypi/pyversions/perke)](https://pypi.org/project/perke/)
 [![Documentation Status](https://readthedocs.org/projects/perke/badge/?version=stable)](https://perke.readthedocs.io/en/stable/?badge=stable)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-b91c1c?logo=streamlit&logoColor=white)](https://perke-demo.streamlit.app)
+[![Hugging Face Space](https://img.shields.io/badge/Explorer-HF%20Space-d97706?logo=huggingface&logoColor=white)](https://huggingface.co/spaces/alirezatheh/perke)
 
 `perke` is an unsupervised Persian keyphrase extraction and native RTL visualization toolkit for Python. It implements five classic graph-based extraction models (`TextRank`, `SingleRank`, `TopicRank`, `PositionRank`, and `MultipartiteRank`) behind a Clean Architecture + CQRS pipeline, automatic Hugging Face Hub POS tagger management, a modern CLI, and six publication-grade Persian RTL plotting tools.
 
-> **Try it live in your browser:** [perke-demo.streamlit.app](https://perke-demo.streamlit.app) — paste any Persian text, compare all five models, and download native RTL figures with zero setup ([demo source](demo/)).
+> **Try it in your browser:** [perke-demo.streamlit.app](https://perke-demo.streamlit.app) to paste any Persian text ([demo source](demo/)), or browse the zero-cold-start [Hugging Face Space Explorer](https://huggingface.co/spaces/alirezatheh/perke).
 
 ---
 
