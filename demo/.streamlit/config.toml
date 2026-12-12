@@ -1,0 +1,40 @@
+[theme]
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap, Vazirmatn:https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap, Vazirmatn:https://fonts.googleapis.com/css2?family=Vazirmatn:wght@600;700&display=swap, sans-serif"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+baseRadius = "0.75rem"
+buttonRadius = "0.6875rem"
+showWidgetBorder = true
+linkUnderline = false
+
+[theme.light]
+primaryColor = "#b91c1c"
+backgroundColor = "#faf8f6"
+secondaryBackgroundColor = "#fdfbfa"
+textColor = "#181210"
+borderColor = "#dfd7ce"
+linkColor = "#b91c1c"
+codeBackgroundColor = "#f5f1ec"
+codeTextColor = "#181210"
+dataframeBorderColor = "#dfd7ce"
+dataframeHeaderBackgroundColor = "#f5f1ec"
+dataframeHeaderTextColor = "#57534e"
+
+[theme.dark]
+primaryColor = "#f87171"
+backgroundColor = "#0c101b"
+secondaryBackgroundColor = "#121726"
+textColor = "#f8fafc"
+borderColor = "#29344d"
+linkColor = "#f87171"
+codeBackgroundColor = "#171e30"
+codeTextColor = "#f8fafc"
+dataframeBorderColor = "#29344d"
+dataframeHeaderBackgroundColor = "#171e30"
+dataframeHeaderTextColor = "#94a3b8"
+
+[client]
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
