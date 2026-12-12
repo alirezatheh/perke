@@ -7,6 +7,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
 ## [Unreleased]
+
+## [0.5.2] - 2026-12-12
+
 ### Changed
 - Switched release automation to `.github/workflows/publish.yml` using `alirezatheh/auto-bump-versions@v2`, `alirezatheh/pypi-auto-publish@v2`, and `alirezatheh/github-auto-publish@v2` with `[tool.bumpver]` in `pyproject.toml`.
 - Aligned CQRS `Mediator` with `@Mediator.register` decorator registration and static `Mediator.send`/`send_async` dispatch, removing `Mediator` wiring from `DIContainer`.
@@ -97,7 +100,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - First version of CLI added
 
 
-[Unreleased]: https://github.com/alirezatheh/perke/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/alirezatheh/perke/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/alirezatheh/perke/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/alirezatheh/perke/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/alirezatheh/perke/compare/v0.4.4...v0.5.0
 [0.4.4]: https://github.com/alirezatheh/perke/compare/v0.4.3...v0.4.4
