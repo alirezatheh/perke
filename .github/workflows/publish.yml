@@ -13,6 +13,11 @@ on:
         required: false
         type: boolean
         default: false
+      skip-bump:
+        description: Skip version bumping when versions are already bumped on main
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -49,6 +54,7 @@ jobs:
         with:
           python-version-file: ".python-version"
       - name: Bump versions
+        if: ${{ !inputs.skip-bump }}
         uses: alirezatheh/auto-bump-versions@v2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
