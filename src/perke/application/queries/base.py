@@ -1,18 +1,14 @@
-"""Base interfaces for CQRS queries and query handlers."""
+"""Base interface for CQRS query handlers."""
 
 from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
-TQuery = TypeVar("TQuery", bound="IQuery")
+TQuery = TypeVar("TQuery")
 TResult = TypeVar("TResult")
 
 
-class IQuery(ABC):
-    """Marker base class for read-only CQRS queries."""
-
-
 class IQueryHandler(ABC, Generic[TQuery, TResult]):
-    """Abstract handler executing a single `IQuery` type."""
+    """Abstract handler executing a single query request type."""
 
     @abstractmethod
     def handle(self, query: TQuery) -> TResult:

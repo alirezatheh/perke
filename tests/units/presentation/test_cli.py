@@ -11,9 +11,8 @@ from perke.application.interfaces.grammar_chunker import IGrammarChunker
 from perke.application.interfaces.keyphrase_plotter import IKeyphrasePlotter
 from perke.application.interfaces.resource_manager import IResourceManager
 from perke.application.interfaces.text_preprocessor import ITextPreprocessor
-from perke.application.mediator import Mediator
 from perke.cli import app as legacy_cli_app
-from perke.di import DIContainer, override_dependencies, register_handlers
+from perke.di import DIContainer, override_dependencies
 from perke.domain.exceptions import ResourceNotFoundError
 from perke.domain.models import Sentence
 from perke.presentation.cli import app, main
@@ -63,7 +62,6 @@ def _make_cli_container(
     plotter.render_text_highlights.return_value = fake_fig
 
     return DIContainer(
-        mediator=register_handlers(Mediator()),
         resource_manager=resource_manager,
         text_preprocessor=preprocessor,
         grammar_chunker=chunker,

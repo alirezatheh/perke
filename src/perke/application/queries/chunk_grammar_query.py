@@ -5,12 +5,13 @@ from dataclasses import dataclass
 import inject
 
 from perke.application.interfaces.grammar_chunker import IGrammarChunker
-from perke.application.queries.base import IQuery, IQueryHandler
+from perke.application.mediator import Mediator
+from perke.application.queries.base import IQueryHandler
 from perke.domain.models import Sentence
 
 
 @dataclass(frozen=True)
-class ChunkGrammarQuery(IQuery):
+class ChunkGrammarQuery:
     """Query requesting syntactic phrase spans matching a regex grammar.
 
     Attributes:
@@ -24,6 +25,7 @@ class ChunkGrammarQuery(IQuery):
     label: str = "NP"
 
 
+@Mediator.register
 class ChunkGrammarQueryHandler(
     IQueryHandler[ChunkGrammarQuery, list[list[tuple[int, int]]]]
 ):

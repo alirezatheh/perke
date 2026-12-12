@@ -7,8 +7,7 @@ from perke.application.interfaces.grammar_chunker import IGrammarChunker
 from perke.application.interfaces.keyphrase_plotter import IKeyphrasePlotter
 from perke.application.interfaces.resource_manager import IResourceManager
 from perke.application.interfaces.text_preprocessor import ITextPreprocessor
-from perke.application.mediator import Mediator
-from perke.di import DIContainer, override_dependencies, register_handlers
+from perke.di import DIContainer, override_dependencies
 from perke.domain.models import ExtractionResult, ModelComparisonResult
 from perke.domain.plotting import PlotStyle
 from perke.presentation.plotting import (
@@ -36,7 +35,6 @@ def test_top_level_plotting_functions_dispatch_through_mediator(
     plotter.render_text_highlights.return_value = "highlights"
 
     container = DIContainer(
-        mediator=register_handlers(Mediator()),
         resource_manager=MagicMock(spec=IResourceManager),
         text_preprocessor=MagicMock(spec=ITextPreprocessor),
         grammar_chunker=MagicMock(spec=IGrammarChunker),

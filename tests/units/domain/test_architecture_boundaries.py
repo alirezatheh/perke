@@ -4,8 +4,7 @@ import ast
 from pathlib import Path
 
 import perke
-from perke.application.mediator import Mediator
-from perke.di import register_handlers
+from perke.application.mediator import Mediator, ensure_handlers_registered
 
 _PACKAGE_ROOT = Path(perke.__file__).resolve().parent
 _EXTERNAL_ADAPTER_LIBRARIES = frozenset(
@@ -165,7 +164,7 @@ def test_every_application_interface_is_implemented_by_external_adapter() -> Non
 
 
 def test_every_command_and_query_handler_is_registered_in_mediator() -> None:
-    """Verify every CQRS handler class is wired by `register_handlers`."""
+    """Verify every CQRS handler is decorated with `@Mediator.register`."""
     handler_dirs = (
         _PACKAGE_ROOT / "application" / "commands",
         _PACKAGE_ROOT / "application" / "queries",
@@ -182,14 +181,16 @@ def test_every_command_and_query_handler_is_registered_in_mediator() -> None:
                     bases = {_base_name(base) for base in node.bases}
                     if bases & _HANDLER_BASE_NAMES:
                         discovered.add(node.name)
+                        decorators = [ast.unparse(d) for d in node.decorator_list]
+                        assert (
+                            "Mediator.register" in decorators
+                        ), f"Handler {node.name} missing @Mediator.register"
 
-    mediator: Mediator[object] = register_handlers(Mediator())
-    registered_names = {cls.__name__ for cls in mediator._command_handlers.values()} | {
-        cls.__name__ for cls in mediator._query_handlers.values()
-    }
+    ensure_handlers_registered()
+    registered_names = {cls.__name__ for cls in Mediator.registered_handlers().values()}
 
     assert discovered
-    assert discovered == registered_names
+    assert discovered.issubset(registered_names)
 
 
 def test_public_facade_and_backwards_compatible_exports() -> None:

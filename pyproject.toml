@@ -153,3 +153,17 @@ module = [
     "scipy.*",
 ]
 ignore_missing_imports = true
+
+[tool.bumpver]
+current_version = "0.5.1"
+version_pattern = "MAJOR.MINOR.PATCH"
+commit = false
+
+[tool.bumpver.file_patterns]
+"pyproject.toml" = [
+    'current_version = "{version}"',
+    'version = "{version}"',
+]
+"src/perke/version.py" = [
+    '__version__ = "{version}"',
+]

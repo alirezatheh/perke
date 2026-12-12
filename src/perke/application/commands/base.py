@@ -1,18 +1,14 @@
-"""Base interfaces for CQRS commands and command handlers."""
+"""Base interface for CQRS command handlers."""
 
 from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
-TCommand = TypeVar("TCommand", bound="ICommand")
+TCommand = TypeVar("TCommand")
 TResult = TypeVar("TResult")
 
 
-class ICommand(ABC):
-    """Marker base class for state-changing or side-effecting commands."""
-
-
 class ICommandHandler(ABC, Generic[TCommand, TResult]):
-    """Abstract handler executing a single `ICommand` type."""
+    """Abstract handler executing a single command request type."""
 
     @abstractmethod
     def handle(self, command: TCommand) -> TResult:
