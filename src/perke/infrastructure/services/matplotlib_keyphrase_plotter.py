@@ -35,8 +35,8 @@ PERSIAN_CHAR_PATTERN = re.compile(
     r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]"
 )
 PREFERRED_PERSIAN_FONTS: tuple[str, ...] = (
-    ".SF Arabic",
     "Vazirmatn",
+    ".SF Arabic",
     "Vazir",
     "Noto Naskh Arabic",
     "Noto Sans Arabic",
