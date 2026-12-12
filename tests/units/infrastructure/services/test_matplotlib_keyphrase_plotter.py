@@ -35,6 +35,7 @@ from perke.infrastructure.services.matplotlib_keyphrase_plotter import (
     MatplotlibKeyphrasePlotter,
     _format_cluster_members,
     _format_edge_weight,
+    _resolve_font_stack,
     _truncate_label,
     has_native_rtl_shaping,
     resolve_persian_font,
@@ -67,6 +68,22 @@ def test_persian_rtl_shaping_and_font_helpers() -> None:
         [],
     ):
         assert resolve_persian_font(None) == "DejaVu Sans"
+        assert _resolve_font_stack(None) == ["DejaVu Sans"]
+
+    # Script-only Persian fonts are paired with a Latin sans-serif fallback.
+    fake_fonts = [
+        type("Entry", (), {"name": ".SF Arabic"})(),
+        type("Entry", (), {"name": "Helvetica Neue"})(),
+    ]
+    with patch(
+        "perke.infrastructure.services.matplotlib_keyphrase_plotter.font_manager.fontManager.ttflist",
+        fake_fonts,
+    ):
+        assert _resolve_font_stack(None) == [
+            "Helvetica Neue",
+            ".SF Arabic",
+            "DejaVu Sans",
+        ]
 
     # Cluster member truncation adds `(+N)` suffix when exceeding `max_shown`.
     truncated = _format_cluster_members(("یک", "دو", "سه", "چهار"), max_shown=2)

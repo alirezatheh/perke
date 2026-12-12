@@ -8,6 +8,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- Refreshed `perke`'s light and dark plotting palettes (`THEME_PALETTES`) and `docs/assets/social-preview.png` to the Persian Pomegranate & Saffron palette.
+- Preferred `.SF Arabic` (paired with a Latin sans-serif fallback stack) in Persian RTL plot rendering when available, with automatic fallback to `Vazirmatn`, `Vazir`, `Noto Naskh Arabic`, `Noto Sans Arabic`, and `DejaVu Sans`.
+- Regenerated all six README showcase figures under `docs/assets/*-demo.png` in scientific light mode and updated `examples/plotting_showcase.py` to default to `theme="light"`.
+
 ## [0.5.2] - 2026-12-12
 
 ### Changed

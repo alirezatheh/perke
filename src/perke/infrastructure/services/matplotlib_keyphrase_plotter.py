@@ -35,11 +35,23 @@ PERSIAN_CHAR_PATTERN = re.compile(
     r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]"
 )
 PREFERRED_PERSIAN_FONTS: tuple[str, ...] = (
+    ".SF Arabic",
     "Vazirmatn",
     "Vazir",
     "Noto Naskh Arabic",
     "Noto Sans Arabic",
     "DejaVu Sans",
+)
+SCRIPT_ONLY_PERSIAN_FONTS: frozenset[str] = frozenset(
+    {
+        ".SF Arabic",
+        ".SF Arabic Rounded",
+        "Geeza Pro",
+    }
+)
+LATIN_PAIR_FONTS: tuple[str, ...] = (
+    "Helvetica Neue",
+    "Helvetica",
 )
 MONO_FONT = "DejaVu Sans Mono"
 CLOSING_PUNCT = frozenset({"،", ".", "؛", ":", ")", "»", "]", "؟", "!", ","})
@@ -101,69 +113,69 @@ class _TextSpan:
 THEME_PALETTES: dict[PlotTheme, ThemePalette] = {
     "light": ThemePalette(
         theme="light",
-        figure_bg="#f3f6fb",
+        figure_bg="#faf8f6",
         axes_bg="#ffffff",
-        card_bg="#f8fafc",
-        track_bg="#e6edf6",
-        text="#0f172a",
-        muted="#475569",
-        grid="#dde5f0",
-        border="#d1dce9",
-        accent="#0d9488",
-        accent_soft="#ccfbf1",
-        secondary="#3b82f6",
-        edge="#94a3b8",
+        card_bg="#fdfbfa",
+        track_bg="#efeae4",
+        text="#181210",
+        muted="#57534e",
+        grid="#ebe5de",
+        border="#dfd7ce",
+        accent="#b91c1c",
+        accent_soft="#fee2e2",
+        secondary="#d97706",
+        edge="#9c938b",
         highlight_ring="#f59e0b",
-        bar_stops=("#6366f1", "#3b82f6", "#0ea5e9", "#10b981", "#0d9488"),
+        bar_stops=("#d97706", "#ea580c", "#dc2626", "#b91c1c", "#991b1b"),
         clusters=(
-            "#0d9488",
-            "#2563eb",
-            "#d97706",
-            "#e11d48",
+            "#b91c1c",
+            "#1d4ed8",
+            "#c2410c",
+            "#0f766e",
             "#7c3aed",
-            "#059669",
-            "#0284c7",
-            "#ea580c",
-            "#c026d3",
-            "#65a30d",
+            "#b45309",
+            "#be185d",
+            "#0369a1",
+            "#4d7c0f",
+            "#4338ca",
         ),
-        heatmap_stops=("#eef3f9", "#5eead4", "#0f766e"),
-        position_stops=("#94a3b8", "#0d9488", "#d97706"),
-        glow_primary="#14b8a6",
-        glow_secondary="#6366f1",
+        heatmap_stops=("#f5efe9", "#f87171", "#991b1b"),
+        position_stops=("#a8a29e", "#dc2626", "#d97706"),
+        glow_primary="#dc2626",
+        glow_secondary="#d97706",
     ),
     "dark": ThemePalette(
         theme="dark",
-        figure_bg="#090f1d",
-        axes_bg="#0f172a",
-        card_bg="#141f35",
-        track_bg="#0a1120",
+        figure_bg="#0c101b",
+        axes_bg="#121726",
+        card_bg="#171e30",
+        track_bg="#0c111d",
         text="#f8fafc",
         muted="#94a3b8",
-        grid="#17233a",
-        border="#233352",
-        accent="#2dd4bf",
-        accent_soft="#0f2e32",
-        secondary="#60a5fa",
+        grid="#1c2438",
+        border="#29344d",
+        accent="#f87171",
+        accent_soft="#361419",
+        secondary="#fbbf24",
         edge="#475569",
         highlight_ring="#fbbf24",
-        bar_stops=("#818cf8", "#60a5fa", "#38bdf8", "#34d399", "#2dd4bf"),
+        bar_stops=("#fbbf24", "#fb923c", "#f97316", "#f87171", "#ef4444"),
         clusters=(
-            "#2dd4bf",
+            "#f87171",
             "#60a5fa",
-            "#fbbf24",
-            "#fb7185",
+            "#fb923c",
+            "#2dd4bf",
             "#a78bfa",
-            "#34d399",
+            "#fbbf24",
+            "#f472b6",
             "#38bdf8",
-            "#f97316",
-            "#e879f9",
             "#a3e635",
+            "#818cf8",
         ),
-        heatmap_stops=("#132036", "#0d746e", "#2dd4bf"),
-        position_stops=("#475569", "#38bdf8", "#fbbf24"),
-        glow_primary="#10b981",
-        glow_secondary="#4f46e5",
+        heatmap_stops=("#1c2030", "#991b1b", "#f87171"),
+        position_stops=("#475569", "#f87171", "#fbbf24"),
+        glow_primary="#dc2626",
+        glow_secondary="#d97706",
     ),
 }
 
@@ -221,6 +233,16 @@ def resolve_persian_font(preferred: str | None = None) -> str:
         if name in installed:
             return name
     return "DejaVu Sans"
+
+
+def _resolve_font_stack(preferred: str | None = None) -> list[str]:
+    """Build a Matplotlib font fallback chain with Latin and Persian glyphs."""
+    primary = resolve_persian_font(preferred)
+    if primary not in SCRIPT_ONLY_PERSIAN_FONTS:
+        return [primary]
+    installed = {entry.name for entry in font_manager.fontManager.ttflist}
+    latin_fonts = [name for name in LATIN_PAIR_FONTS if name in installed]
+    return [*latin_fonts, primary, "DejaVu Sans"]
 
 
 def _get_palette(theme: PlotTheme) -> ThemePalette:
@@ -304,7 +326,7 @@ def _draw_rounded_rect(
 def _measure_text_inches(
     canvas: FigureCanvasAgg,
     text: str,
-    font_family: str,
+    font_family: str | list[str],
     fontsize: float,
     dpi: int,
     fontweight: str = "normal",
@@ -321,7 +343,7 @@ def _create_editorial_canvas(
     figsize: tuple[float, float],
     dpi: int,
     palette: ThemePalette,
-    font_family: str,
+    font_family: str | list[str],
     badge_text: str,
     title: str,
     subtitle: str,
@@ -697,7 +719,7 @@ def _draw_group_enclosures(
     axes: Axes,
     data: GraphNetworkPlotData,
     palette: ThemePalette,
-    font_family: str,
+    font_family: str | list[str],
 ) -> list[tuple[float, float]]:
     """Draw translucent topic or community zones with color-coded badges."""
     is_topic_mode = data.mode in ("topic_graph", "multipartite")
@@ -1022,7 +1044,7 @@ def _draw_graph_nodes(
     data: GraphNetworkPlotData,
     palette: ThemePalette,
     node_colors: dict[str, str | tuple[float, float, float, float]],
-    font_family: str,
+    font_family: str | list[str],
     label_anchors: dict[str, tuple[float, float]],
     y_span: float,
 ) -> None:
@@ -1122,7 +1144,7 @@ def _draw_panel_legend(
     axes: Axes,
     data: GraphNetworkPlotData,
     palette: ThemePalette,
-    font_family: str,
+    font_family: str | list[str],
     panel_w: float,
     card_bottom: float,
     card_height: float,
@@ -1223,7 +1245,7 @@ def _draw_topic_inspector_panel(
     axes: Axes,
     data: GraphNetworkPlotData,
     palette: ThemePalette,
-    font_family: str,
+    font_family: str | list[str],
     panel_w: float,
     panel_h: float,
 ) -> None:
@@ -1373,7 +1395,7 @@ def _draw_word_inspector_panel(
     axes: Axes,
     data: GraphNetworkPlotData,
     palette: ThemePalette,
-    font_family: str,
+    font_family: str | list[str],
     panel_w: float,
     panel_h: float,
     pos_cmap_info: tuple[LinearSegmentedColormap, float, float] | None,
@@ -1719,7 +1741,7 @@ def _merge_highlight_spans(tokens: tuple[HighlightToken, ...]) -> list[_TextSpan
 def _layout_rtl_highlight_lines(
     spans: list[_TextSpan],
     canvas: FigureCanvasAgg,
-    font_family: str,
+    font_family: str | list[str],
     fontsize: float,
     dpi: int,
     max_line_w: float,
@@ -1780,7 +1802,7 @@ def _draw_highlight_legend_bar(
     data: TextHighlightPlotData,
     phrase_colors: dict[str, str],
     palette: ThemePalette,
-    font_family: str,
+    font_family: str | list[str],
     dpi: int,
     card_w: float,
     legend_y: float,
@@ -1854,7 +1876,7 @@ class MatplotlibKeyphrasePlotter(IKeyphrasePlotter):
     ) -> Figure:
         """Implementation of abstract method."""
         palette = _get_palette(style.theme)
-        font_family = resolve_persian_font(style.font_family)
+        font_family = _resolve_font_stack(style.font_family)
         count = len(data.phrases)
         figsize = (
             style.figsize
@@ -2022,7 +2044,7 @@ class MatplotlibKeyphrasePlotter(IKeyphrasePlotter):
     ) -> Figure:
         """Implementation of abstract method."""
         palette = _get_palette(style.theme)
-        font_family = resolve_persian_font(style.font_family)
+        font_family = _resolve_font_stack(style.font_family)
         show_panel = bool(
             data.groups or data.top_keyphrases or data.mode == "position_biased"
         )
@@ -2147,7 +2169,7 @@ class MatplotlibKeyphrasePlotter(IKeyphrasePlotter):
     ) -> Figure:
         """Implementation of abstract method."""
         palette = _get_palette(style.theme)
-        font_family = resolve_persian_font(style.font_family)
+        font_family = _resolve_font_stack(style.font_family)
         count = len(data.clusters)
         figsize = (
             style.figsize
@@ -2318,7 +2340,7 @@ class MatplotlibKeyphrasePlotter(IKeyphrasePlotter):
     ) -> Figure:
         """Implementation of abstract method."""
         palette = _get_palette(style.theme)
-        font_family = resolve_persian_font(style.font_family)
+        font_family = _resolve_font_stack(style.font_family)
         count = len(data.entries)
         figsize = (
             style.figsize
@@ -2498,7 +2520,7 @@ class MatplotlibKeyphrasePlotter(IKeyphrasePlotter):
     ) -> Figure:
         """Implementation of abstract method."""
         palette = _get_palette(style.theme)
-        font_family = resolve_persian_font(style.font_family)
+        font_family = _resolve_font_stack(style.font_family)
         row_count = len(data.phrases)
         col_count = len(data.model_names)
         figsize = (
@@ -2731,7 +2753,7 @@ class MatplotlibKeyphrasePlotter(IKeyphrasePlotter):
     ) -> Figure:
         """Implementation of abstract method."""
         palette = _get_palette(style.theme)
-        font_family = resolve_persian_font(style.font_family)
+        font_family = _resolve_font_stack(style.font_family)
         spans = _merge_highlight_spans(data.tokens)
         body_fontsize = 11.2
         line_step = 0.43
