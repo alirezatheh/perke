@@ -5,8 +5,9 @@ from pathlib import Path
 
 import inject
 
-from perke.application.commands.base import ICommand, ICommandHandler
+from perke.application.commands.base import ICommandHandler
 from perke.application.interfaces.keyphrase_plotter import IKeyphrasePlotter
+from perke.application.mediator import Mediator
 from perke.domain.exceptions import PlotError
 from perke.domain.plotting import (
     GraphNetworkPlotData,
@@ -29,7 +30,7 @@ PlotDataPayload = (
 
 
 @dataclass(frozen=True)
-class RenderPlotCommand(ICommand):
+class RenderPlotCommand:
     """Command requesting rendering (and optional saving) of a plot payload.
 
     Attributes:
@@ -43,6 +44,7 @@ class RenderPlotCommand(ICommand):
     output_path: Path | None = None
 
 
+@Mediator.register
 class RenderPlotCommandHandler(ICommandHandler[RenderPlotCommand, object]):
     """Dispatches `RenderPlotCommand` to the appropriate plotter method."""
 

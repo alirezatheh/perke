@@ -1,12 +1,15 @@
 """High-level plotting facade for Persian RTL keyphrase visualizations."""
 
 from pathlib import Path
-from typing import cast
 
 from matplotlib.figure import Figure
 
-from perke.application.commands.render_plot_command import RenderPlotCommand
-from perke.di import get_mediator
+from perke.application.commands.render_plot_command import (
+    PlotDataPayload,
+    RenderPlotCommand,
+)
+from perke.application.mediator import Mediator, ensure_handlers_registered
+from perke.di import ensure_configured
 from perke.domain.models import ExtractionResult, ModelComparisonResult
 from perke.domain.plot_domain_service import (
     build_graph_network_plot_data,
@@ -31,6 +34,24 @@ def _normalize_style(style: PlotStyle | None) -> PlotStyle:
     return style if style is not None else PlotStyle()
 
 
+def _render_plot(
+    data: PlotDataPayload,
+    style: PlotStyle | None,
+    output_path: str | Path | None,
+) -> Figure:
+    """Dispatch `RenderPlotCommand` through `Mediator`."""
+    ensure_configured()
+    ensure_handlers_registered()
+    figure: Figure = Mediator.send(
+        RenderPlotCommand(
+            data=data,
+            style=_normalize_style(style),
+            output_path=_normalize_output_path(output_path),
+        )
+    )
+    return figure
+
+
 def plot_keyphrases(
     result: ExtractionResult,
     top_n: int = 10,
@@ -49,14 +70,7 @@ def plot_keyphrases(
         Rendered Matplotlib `Figure`.
     """
     data = build_keyphrase_bar_chart_data(result=result, top_n=top_n)
-    figure = get_mediator().send(
-        RenderPlotCommand(
-            data=data,
-            style=_normalize_style(style),
-            output_path=_normalize_output_path(output_path),
-        )
-    )
-    return cast(Figure, figure)
+    return _render_plot(data, style, output_path)
 
 
 def plot_graph(
@@ -95,14 +109,7 @@ def plot_graph(
         max_edges=max_edges,
         show_topic_members=show_topic_members,
     )
-    figure = get_mediator().send(
-        RenderPlotCommand(
-            data=data,
-            style=_normalize_style(style),
-            output_path=_normalize_output_path(output_path),
-        )
-    )
-    return cast(Figure, figure)
+    return _render_plot(data, style, output_path)
 
 
 def plot_topics(
@@ -123,14 +130,7 @@ def plot_topics(
         Rendered Matplotlib `Figure`.
     """
     data = build_topic_cluster_plot_data(result=result, max_topics=max_topics)
-    figure = get_mediator().send(
-        RenderPlotCommand(
-            data=data,
-            style=_normalize_style(style),
-            output_path=_normalize_output_path(output_path),
-        )
-    )
-    return cast(Figure, figure)
+    return _render_plot(data, style, output_path)
 
 
 def plot_positions(
@@ -151,14 +151,7 @@ def plot_positions(
         Rendered Matplotlib `Figure`.
     """
     data = build_position_distribution_plot_data(result=result, top_n=top_n)
-    figure = get_mediator().send(
-        RenderPlotCommand(
-            data=data,
-            style=_normalize_style(style),
-            output_path=_normalize_output_path(output_path),
-        )
-    )
-    return cast(Figure, figure)
+    return _render_plot(data, style, output_path)
 
 
 def plot_model_comparison(
@@ -179,14 +172,7 @@ def plot_model_comparison(
         Rendered Matplotlib `Figure`.
     """
     data = build_model_comparison_plot_data(comparison=comparison, top_n=top_n)
-    figure = get_mediator().send(
-        RenderPlotCommand(
-            data=data,
-            style=_normalize_style(style),
-            output_path=_normalize_output_path(output_path),
-        )
-    )
-    return cast(Figure, figure)
+    return _render_plot(data, style, output_path)
 
 
 def plot_text_highlights(
@@ -213,11 +199,4 @@ def plot_text_highlights(
         top_n=top_n,
         max_tokens=max_tokens,
     )
-    figure = get_mediator().send(
-        RenderPlotCommand(
-            data=data,
-            style=_normalize_style(style),
-            output_path=_normalize_output_path(output_path),
-        )
-    )
-    return cast(Figure, figure)
+    return _render_plot(data, style, output_path)

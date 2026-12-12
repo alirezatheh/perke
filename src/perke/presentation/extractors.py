@@ -12,11 +12,12 @@ from perke.application.commands.download_resources_command import (
     DownloadResourcesCommand,
 )
 from perke.application.interfaces.text_preprocessor import ITextPreprocessor
+from perke.application.mediator import Mediator, ensure_handlers_registered
 from perke.application.queries.chunk_grammar_query import ChunkGrammarQuery
 from perke.application.queries.compare_models_query import CompareModelsQuery
 from perke.application.queries.extract_keyphrases_query import ExtractKeyphrasesQuery
 from perke.application.queries.preprocess_text_query import PreprocessTextQuery
-from perke.di import ensure_configured, get_mediator
+from perke.di import ensure_configured
 from perke.domain.candidate_domain_service import (
     add_candidate_occurrence,
     filter_candidates,
@@ -72,7 +73,10 @@ def download_resources(force: bool = False) -> Path:
     Returns:
         Path to the locally cached POS tagger model file.
     """
-    return cast(Path, get_mediator().send(DownloadResourcesCommand(force=force)))
+    ensure_configured()
+    ensure_handlers_registered()
+    path: Path = Mediator.send(DownloadResourcesCommand(force=force))
+    return path
 
 
 def clear_resources() -> list[Path]:
@@ -81,7 +85,10 @@ def clear_resources() -> list[Path]:
     Returns:
         List of deleted file paths.
     """
-    return cast(list[Path], get_mediator().send(ClearResourcesCommand()))
+    ensure_configured()
+    ensure_handlers_registered()
+    removed: list[Path] = Mediator.send(ClearResourcesCommand())
+    return removed
 
 
 def extract_keyphrases(
@@ -109,8 +116,10 @@ def extract_keyphrases(
     Returns:
         Completed `ExtractionResult` ready for inspection or plotting.
     """
+    ensure_configured()
+    ensure_handlers_registered()
     stopword_set = frozenset(stopwords) if stopwords is not None else None
-    result = get_mediator().query(
+    result: ExtractionResult = Mediator.send(
         ExtractKeyphrasesQuery(
             source=text_or_path,
             model=model,
@@ -122,7 +131,7 @@ def extract_keyphrases(
             normalized=normalized,
         )
     )
-    return cast(ExtractionResult, result)
+    return result
 
 
 def compare_models(
@@ -148,8 +157,10 @@ def compare_models(
     Returns:
         `ModelComparisonResult` usable with `plot_model_comparison`.
     """
+    ensure_configured()
+    ensure_handlers_registered()
     stopword_set = frozenset(stopwords) if stopwords is not None else None
-    result = get_mediator().query(
+    result: ModelComparisonResult = Mediator.send(
         CompareModelsQuery(
             source=text_or_path,
             models=models,
@@ -160,7 +171,7 @@ def compare_models(
             normalized=normalized,
         )
     )
-    return cast(ModelComparisonResult, result)
+    return result
 
 
 class Extractor:
@@ -216,14 +227,16 @@ class Extractor:
             word_normalization_method: Optional word normalization method.
             universal_pos_tags: Whether to tag tokens with universal POS tags.
         """
-        sentences = get_mediator().query(
+        ensure_configured()
+        ensure_handlers_registered()
+        sentences: list[Sentence] = Mediator.send(
             PreprocessTextQuery(
                 source=input,
                 normalization_method=word_normalization_method,
                 universal_pos_tags=universal_pos_tags,
             )
         )
-        self.sentences = cast(list[Sentence], sentences)
+        self.sentences = sentences
         self.candidates = {}
         self.graph = None
         self.topics = []
@@ -284,11 +297,10 @@ class Extractor:
         grammar: str = DEFAULT_PERSIAN_NP_GRAMMAR,
     ) -> None:
         """Populate `self.candidates` using regex noun-phrase chunking."""
-        spans = cast(
-            list[list[tuple[int, int]]],
-            get_mediator().query(
-                ChunkGrammarQuery(sentences=self.sentences, grammar=grammar)
-            ),
+        ensure_configured()
+        ensure_handlers_registered()
+        spans: list[list[tuple[int, int]]] = Mediator.send(
+            ChunkGrammarQuery(sentences=self.sentences, grammar=grammar)
         )
         self.candidates = select_candidates_from_spans(self.sentences, spans)
 

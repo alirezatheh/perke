@@ -6,7 +6,8 @@ from pathlib import Path
 import inject
 
 from perke.application.interfaces.text_preprocessor import ITextPreprocessor
-from perke.application.queries.base import IQuery, IQueryHandler
+from perke.application.mediator import Mediator
+from perke.application.queries.base import IQueryHandler
 from perke.domain.exceptions import ResourceNotFoundError
 from perke.domain.models import Sentence
 from perke.domain.types import WordNormalizationMethod
@@ -47,7 +48,7 @@ def resolve_input_text(source: str | Path) -> str:
 
 
 @dataclass(frozen=True)
-class PreprocessTextQuery(IQuery):
+class PreprocessTextQuery:
     """Query requesting Persian text normalization, tokenization, and tagging.
 
     Attributes:
@@ -61,6 +62,7 @@ class PreprocessTextQuery(IQuery):
     universal_pos_tags: bool = False
 
 
+@Mediator.register
 class PreprocessTextQueryHandler(IQueryHandler[PreprocessTextQuery, list[Sentence]]):
     """Executes `PreprocessTextQuery` via the injected `ITextPreprocessor`."""
 

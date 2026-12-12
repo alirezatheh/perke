@@ -7,7 +7,8 @@ import inject
 
 from perke.application.interfaces.grammar_chunker import IGrammarChunker
 from perke.application.interfaces.text_preprocessor import ITextPreprocessor
-from perke.application.queries.base import IQuery, IQueryHandler
+from perke.application.mediator import Mediator
+from perke.application.queries.base import IQueryHandler
 from perke.application.queries.preprocess_text_query import resolve_input_text
 from perke.domain.candidate_domain_service import (
     filter_candidates,
@@ -241,7 +242,7 @@ def run_model_on_sentences(
 
 
 @dataclass(frozen=True)
-class ExtractKeyphrasesQuery(IQuery):
+class ExtractKeyphrasesQuery:
     """Query requesting full Persian keyphrase extraction for one model.
 
     Attributes:
@@ -287,6 +288,7 @@ class ExtractKeyphrasesQuery(IQuery):
     valid_pos_tags: frozenset[str] | None = None
 
 
+@Mediator.register
 class ExtractKeyphrasesQueryHandler(
     IQueryHandler[ExtractKeyphrasesQuery, ExtractionResult]
 ):

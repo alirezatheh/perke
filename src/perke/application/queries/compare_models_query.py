@@ -7,7 +7,8 @@ import inject
 
 from perke.application.interfaces.grammar_chunker import IGrammarChunker
 from perke.application.interfaces.text_preprocessor import ITextPreprocessor
-from perke.application.queries.base import IQuery, IQueryHandler
+from perke.application.mediator import Mediator
+from perke.application.queries.base import IQueryHandler
 from perke.application.queries.extract_keyphrases_query import (
     default_universal_pos_tags,
     run_model_on_sentences,
@@ -19,7 +20,7 @@ from perke.domain.types import MODEL_NAMES, ModelName, WordNormalizationMethod
 
 
 @dataclass(frozen=True)
-class CompareModelsQuery(IQuery):
+class CompareModelsQuery:
     """Query comparing multiple keyphrase extraction models on one input.
 
     Attributes:
@@ -41,6 +42,7 @@ class CompareModelsQuery(IQuery):
     normalized: bool = False
 
 
+@Mediator.register
 class CompareModelsQueryHandler(
     IQueryHandler[CompareModelsQuery, ModelComparisonResult]
 ):

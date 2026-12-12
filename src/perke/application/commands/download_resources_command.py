@@ -5,12 +5,13 @@ from pathlib import Path
 
 import inject
 
-from perke.application.commands.base import ICommand, ICommandHandler
+from perke.application.commands.base import ICommandHandler
 from perke.application.interfaces.resource_manager import IResourceManager
+from perke.application.mediator import Mediator
 
 
 @dataclass(frozen=True)
-class DownloadResourcesCommand(ICommand):
+class DownloadResourcesCommand:
     """Command requesting download of external NLP model resources.
 
     Attributes:
@@ -20,6 +21,7 @@ class DownloadResourcesCommand(ICommand):
     force: bool = False
 
 
+@Mediator.register
 class DownloadResourcesCommandHandler(ICommandHandler[DownloadResourcesCommand, Path]):
     """Handler executing `DownloadResourcesCommand` via `IResourceManager`."""
 

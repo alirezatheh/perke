@@ -5,15 +5,17 @@ from pathlib import Path
 
 import inject
 
-from perke.application.commands.base import ICommand, ICommandHandler
+from perke.application.commands.base import ICommandHandler
 from perke.application.interfaces.resource_manager import IResourceManager
+from perke.application.mediator import Mediator
 
 
 @dataclass(frozen=True)
-class ClearResourcesCommand(ICommand):
+class ClearResourcesCommand:
     """Command requesting deletion of locally stored model resources."""
 
 
+@Mediator.register
 class ClearResourcesCommandHandler(ICommandHandler[ClearResourcesCommand, list[Path]]):
     """Handler executing `ClearResourcesCommand` via `IResourceManager`."""
 
