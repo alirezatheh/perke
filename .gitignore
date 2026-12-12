@@ -24,6 +24,7 @@ coverage.xml
 htmlcov/
 .complexity-report/
 mutants/
+.hf-space-dist/
 
 # Sphinx documentation
 docs/_build/

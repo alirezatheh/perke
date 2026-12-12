@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>perke — Persian Keyphrase Extraction</title>
+    <meta
+      name="description"
+      content="Unsupervised graph-based Persian keyphrase extraction — TextRank, SingleRank, TopicRank, PositionRank &amp; MultipartiteRank with six native RTL visualizations."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <div class="hero-meta">
+          <div class="badge-row">
+            <span class="kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              Persian Keyphrase Extraction
+            </span>
+            <span class="meta-pill" id="version-pill">Python 3.12–3.13 · MIT</span>
+          </div>
+          <div class="hero-actions">
+            <a
+              class="pill-link primary-link"
+              href="https://perke-demo.streamlit.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Live Custom Text App ↗
+            </a>
+            <a
+              class="pill-link"
+              href="https://github.com/alirezatheh/perke"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            <a
+              class="pill-link"
+              href="https://pypi.org/project/perke/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              PyPI
+            </a>
+            <a
+              class="pill-link"
+              href="https://perke.readthedocs.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Docs
+            </a>
+            <button
+              type="button"
+              class="theme-btn"
+              id="page-theme-btn"
+              aria-label="Toggle light and dark theme"
+            >
+              <span id="page-theme-label">Dark Mode</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div class="hero-copy">
+            <h1 class="hero-title">perke</h1>
+            <p class="hero-sub">
+              Unsupervised graph-based Persian keyphrase extraction —
+              <strong>TextRank</strong>, <strong>SingleRank</strong>,
+              <strong>TopicRank</strong>, <strong>PositionRank</strong> &amp;
+              <strong>MultipartiteRank</strong> with six publication-grade native RTL visualizations.
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat-card">
+              <span class="stat-val crimson">5 Models</span>
+              <span class="stat-lbl">Graph-Based NLP</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-val amber">6 Plots</span>
+              <span class="stat-lbl">Native Persian RTL</span>
+            </div>
+            <button
+              type="button"
+              class="stat-card copy-install"
+              id="copy-install-btn"
+              title="Copy pip install command"
+            >
+              <span class="stat-val mono" id="copy-install-val">pip install perke</span>
+              <span class="stat-lbl" id="copy-install-lbl">Click to copy · CLI</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section aria-label="Curated Persian passages">
+        <div class="section-kicker">Curated Persian Examples (Instant 0ms Switch)</div>
+        <div class="examples-grid" id="examples-grid"></div>
+
+        <div class="passage-card">
+          <div class="passage-header">
+            <span class="passage-label">
+              Persian Input Passage (<span class="fa-inline" lang="fa" dir="rtl">متن فارسی</span>)
+            </span>
+            <span class="passage-badge" id="passage-meta"></span>
+          </div>
+          <p class="passage-text" id="passage-text" lang="fa" dir="rtl"></p>
+          <div class="passage-footer">
+            <span class="passage-note">
+              Precomputed interactive explorer — zero cold start across all 5 models &amp; 6 RTL charts.
+            </span>
+            <a
+              class="cta-live"
+              href="https://perke-demo.streamlit.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Run on Your Own Persian Text ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-panel" aria-label="Model and plot theme controls">
+        <div class="models-group">
+          <div class="section-kicker">Graph Model</div>
+          <div class="model-pills" id="model-pills"></div>
+          <div class="model-family-hint" id="model-family-hint"></div>
+        </div>
+
+        <div class="plot-theme-group">
+          <div class="section-kicker">Plot Theme</div>
+          <div class="segmented" role="group" aria-label="Plot theme">
+            <button type="button" class="seg-btn" data-plot-theme="light">Light</button>
+            <button type="button" class="seg-btn" data-plot-theme="dark">Dark</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="summary-strip" id="summary-strip" aria-live="polite"></div>
+
+      <section aria-label="Native Persian RTL visualizations">
+        <div class="section-kicker">Visualization Views · 6 Native Persian RTL Charts</div>
+        <div class="chart-tabs" id="chart-tabs" role="tablist" aria-label="Visualization views">
+          <button type="button" class="chart-tab" role="tab" data-tab="highlights" aria-selected="true">
+            Highlights
+          </button>
+          <button type="button" class="chart-tab" role="tab" data-tab="graph" aria-selected="false">
+            Network Graph
+          </button>
+          <button type="button" class="chart-tab" role="tab" data-tab="scores" aria-selected="false">
+            Scores
+          </button>
+          <button type="button" class="chart-tab" role="tab" data-tab="topics" aria-selected="false">
+            Topic Clusters
+          </button>
+          <button type="button" class="chart-tab" role="tab" data-tab="positions" aria-selected="false">
+            Positions
+          </button>
+          <button type="button" class="chart-tab" role="tab" data-tab="comparison" aria-selected="false">
+            5-Model Compare
+          </button>
+        </div>
+
+        <div class="topic-note hidden" id="topic-note"></div>
+
+        <div class="chart-frame">
+          <button
+            type="button"
+            class="chart-img-btn"
+            id="zoom-trigger"
+            aria-label="Open full-size chart preview"
+          >
+            <img class="chart-img" id="chart-img" src="" alt="Persian keyphrase visualization" />
+          </button>
+          <div class="chart-toolbar">
+            <span class="chart-caption" id="chart-caption"></span>
+            <div class="chart-actions">
+              <button type="button" class="btn-outline" id="zoom-btn">Full Size</button>
+              <a class="btn-outline" id="download-btn" href="#" download>Download PNG</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-wrap" aria-label="Extracted Persian keyphrases">
+        <div class="table-title">
+          <span>Extracted Keyphrases</span>
+          <span>Vazirmatn · Native RTL</span>
+        </div>
+        <div class="table-scroll">
+          <table class="kp-table">
+            <thead>
+              <tr>
+                <th style="width: 64px">#</th>
+                <th class="rtl-col">
+                  Keyphrase (<span class="fa-inline" lang="fa" dir="rtl">عبارت کلیدی</span>)
+                </th>
+                <th class="num-col">Score</th>
+                <th class="num-col" style="width: 100px">Mentions</th>
+              </tr>
+            </thead>
+            <tbody id="kp-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <details class="code-card">
+        <summary>Reproducible Python Code</summary>
+        <div class="code-body">
+          <button type="button" class="copy-code-btn" id="copy-code-btn">Copy</button>
+          <pre><code id="code-snippet"></code></pre>
+        </div>
+      </details>
+
+      <footer class="page-footer">
+        <span>perke · MIT License · Built by Alireza Hosseini</span>
+        <nav class="footer-links" aria-label="Project links">
+          <a href="https://perke-demo.streamlit.app/" target="_blank" rel="noopener noreferrer">
+            Live Streamlit App
+          </a>
+          <a href="https://github.com/alirezatheh/perke" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href="https://pypi.org/project/perke/" target="_blank" rel="noopener noreferrer">
+            PyPI
+          </a>
+          <a href="https://perke.readthedocs.io/" target="_blank" rel="noopener noreferrer">
+            Documentation
+          </a>
+        </nav>
+      </footer>
+    </main>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Full-size visualization">
+      <div class="lightbox-head">
+        <span class="chart-caption" id="lightbox-caption"></span>
+        <button type="button" class="btn-outline" id="lightbox-close">Close</button>
+      </div>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

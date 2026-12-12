@@ -1,0 +1,58 @@
+name: Sync Hugging Face Space
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "demo/hf_space/**"
+      - "demo/fonts/**"
+      - "docs/assets/social-preview.png"
+      - "src/perke/infrastructure/services/matplotlib_keyphrase_plotter.py"
+      - "src/perke/version.py"
+      - ".github/workflows/sync-hf-space.yml"
+  release:
+    types: [published]
+  workflow_run:
+    workflows: ["Publish"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Build the static Space bundle without uploading to Hugging Face
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: sync-hf-space
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync-space:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: ".python-version"
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+      - name: Build and sync Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ "${{ inputs.dry-run }}" = "true" ]; then
+            python demo/hf_space/build.py --output-dir .hf-space-dist
+          else
+            python demo/hf_space/build.py --output-dir .hf-space-dist --deploy
+          fi
