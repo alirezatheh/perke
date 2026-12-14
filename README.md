@@ -163,6 +163,7 @@ perke clear
 ---
 
 ## Architecture and Documentation
+- [How perke extracts keyphrases from Persian text](https://alirezatheh.github.io/blog/how-perke-finds-keyphrases-in-persian/) — Blog post walking through the pipeline, the five models and real output, including where they go wrong.
 - [Software Architecture](https://github.com/alirezatheh/perke/blob/main/docs/architecture.md) — Four-layer Clean Architecture (`domain/`, `application/`, `infrastructure/`, `presentation/`), CQRS `Mediator`, and `inject` DI.
 - [Testing Guide](https://github.com/alirezatheh/perke/blob/main/docs/testing.md) — TDD workflow, 100% line and branch coverage, mirrored layout, and 4-second per-test time budgets.
 - [Contributing Guide](https://github.com/alirezatheh/perke/blob/main/CONTRIBUTING.md) — Formatting, linting, docstring, git, and pre-commit conventions.
