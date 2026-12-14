@@ -43,13 +43,11 @@ PREFERRED_PERSIAN_FONTS: tuple[str, ...] = (
     "Noto Sans Arabic",
     "DejaVu Sans",
 )
-SCRIPT_ONLY_PERSIAN_FONTS: frozenset[str] = frozenset(
-    {
-        ".SF Arabic",
-        ".SF Arabic Rounded",
-        "Geeza Pro",
-    }
-)
+SCRIPT_ONLY_PERSIAN_FONTS: frozenset[str] = frozenset({
+    ".SF Arabic",
+    ".SF Arabic Rounded",
+    "Geeza Pro",
+})
 LATIN_PAIR_FONTS: tuple[str, ...] = (
     "Helvetica Neue",
     "Helvetica",

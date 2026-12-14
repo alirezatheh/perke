@@ -89,15 +89,13 @@ YAML_KEY_LINE_RE = re.compile(
     r"""[^\s:*#>|`~](?:[^:\n]|:(?=\S))*?):(?:\s|$)"""
 )
 YAML_SEQ_ITEM_RE = re.compile(r"^-(?:\s|$)")
-SKIP_INLINE_KINDS = frozenset(
-    {
-        "frontmatter",
-        "fence",
-        "indented_code",
-        "html_block",
-        "math",
-    }
-)
+SKIP_INLINE_KINDS = frozenset({
+    "frontmatter",
+    "fence",
+    "indented_code",
+    "html_block",
+    "math",
+})
 BLOCK_TOKEN_KINDS = {
     "fence": "fence",
     "code_block": "indented_code",
@@ -105,50 +103,46 @@ BLOCK_TOKEN_KINDS = {
     "math_block": "math",
     "table_open": "table",
 }
-LIST_BLOCK_INNER_KINDS = frozenset(
-    {
-        "fence",
-        "indented_code",
-        "html_block",
-        "math",
-        "table",
-    }
-)
+LIST_BLOCK_INNER_KINDS = frozenset({
+    "fence",
+    "indented_code",
+    "html_block",
+    "math",
+    "table",
+})
 WRAPPED_LINE_MESSAGE = (
     "Do not hard-wrap prose lines in Markdown; keep each paragraph, list item,"
     " or blockquote paragraph on a single line."
 )
 
-MINOR_WORDS = frozenset(
-    {
-        "a",
-        "an",
-        "and",
-        "as",
-        "at",
-        "but",
-        "by",
-        "for",
-        "from",
-        "in",
-        "into",
-        "nor",
-        "of",
-        "on",
-        "onto",
-        "or",
-        "over",
-        "per",
-        "so",
-        "the",
-        "to",
-        "up",
-        "via",
-        "vs",
-        "with",
-        "yet",
-    }
-)
+MINOR_WORDS = frozenset({
+    "a",
+    "an",
+    "and",
+    "as",
+    "at",
+    "but",
+    "by",
+    "for",
+    "from",
+    "in",
+    "into",
+    "nor",
+    "of",
+    "on",
+    "onto",
+    "or",
+    "over",
+    "per",
+    "so",
+    "the",
+    "to",
+    "up",
+    "via",
+    "vs",
+    "with",
+    "yet",
+})
 
 
 def _package_names() -> frozenset[str]:
@@ -1158,12 +1152,10 @@ def _unwrap_markdown_lines(
                 containers=containers,
                 allow_marker=True,
             )
-            containers.append(
-                (
-                    "list",
-                    _list_item_content_width(after_outer, start_column=outer_col),
-                )
-            )
+            containers.append((
+                "list",
+                _list_item_content_width(after_outer, start_column=outer_col),
+            ))
             continue
         if token.type == "list_item_close":
             containers.pop()
@@ -1719,15 +1711,13 @@ def _check_notebook_file(path: Path) -> list[tuple[int, str]]:
                 file_line_no = line_map[-1]
             else:
                 file_line_no = 1
-            violations.append(
+            violations.append((
+                file_line_no,
                 (
-                    file_line_no,
-                    (
-                        f"markdown cell {cell_idx + 1}, line {cell_line_no}:"
-                        f" {WRAPPED_LINE_MESSAGE}"
-                    ),
-                )
-            )
+                    f"markdown cell {cell_idx + 1}, line {cell_line_no}:"
+                    f" {WRAPPED_LINE_MESSAGE}"
+                ),
+            ))
     return violations
 
 

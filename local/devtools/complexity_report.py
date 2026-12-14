@@ -43,16 +43,14 @@ def _scan(
             tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
             for name, node in _functions(tree):
                 score = cc_visit_ast(ast_node=node)[0].complexity
-                rows.append(
-                    {
-                        "path": relative.as_posix(),
-                        "name": name,
-                        "line": node.lineno,
-                        "end_line": node.end_lineno,
-                        "complexity": score,
-                        "rank": cc_rank(cc=score),
-                    }
-                )
+                rows.append({
+                    "path": relative.as_posix(),
+                    "name": name,
+                    "line": node.lineno,
+                    "end_line": node.end_lineno,
+                    "complexity": score,
+                    "rank": cc_rank(cc=score),
+                })
             scanned += 1
         except (SyntaxError, UnicodeError, OSError) as error:
             errors.append({"path": relative.as_posix(), "error": str(error)})

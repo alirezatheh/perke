@@ -412,9 +412,10 @@ def _build_topic_graph_data(
         badge = f"T{visual_idx + 1}"
         selected_topic_ids.append(tid)
         hub_id = str(tid)
-        cluster_node_ids = [hub_id] + [
-            f"topic:{tid}:{member_key}" for member_key in chosen_keys[1:]
-        ]
+        cluster_node_ids = (
+            [hub_id]
+            + [f"topic:{tid}:{member_key}" for member_key in chosen_keys[1:]]
+        )
         local_pos, center, radius = _place_topic_cluster_nodes(
             center_x=anchor[0],
             center_y=anchor[1],
