@@ -477,3 +477,54 @@ def test_plotter_network_specialized_edge_cases() -> None:
         top_keyphrases=(("زبان فارسی", 0.5),),
     )
     plt.close(plotter.render_graph_network(kp_only_word, style=style))
+
+
+def _visual_order(tokens: tuple[HighlightToken, ...]) -> list[str]:
+    """Render highlights and return drawn body texts sorted left to right."""
+    phrases = tuple(
+        dict.fromkeys((t.phrase, t.score) for t in tokens if t.phrase is not None)
+    )
+    data = TextHighlightPlotData(
+        model_name="topic_rank",
+        tokens=tokens,
+        legend_phrases=tuple((p, s) for p, s in phrases if p is not None),
+        title="Mixed direction",
+    )
+    with patch(
+        "perke.infrastructure.services.matplotlib_keyphrase_plotter"
+        ".has_native_rtl_shaping",
+        return_value=True,
+    ):
+        figure = MatplotlibKeyphrasePlotter().render_text_highlights(
+            data, style=PlotStyle(dpi=60)
+        )
+    figure.canvas.draw()
+    renderer = figure.canvas.get_renderer()  # type: ignore[attr-defined]
+    drawn = [
+        (text.get_window_extent(renderer).x0, text.get_text())
+        for axes in figure.axes
+        for text in axes.texts
+        if text.get_zorder() == 2.4
+    ]
+    plt.close(figure)
+    return [text for _, text in sorted(drawn)]
+
+
+def test_text_highlights_keep_latin_runs_left_to_right() -> None:
+    """Verify adjacent Latin tokens read left to right inside Persian text."""
+    plain = tuple(
+        HighlightToken(text=word, score=0.0, phrase=None)
+        for word in ("این", "New", "York", "2026", ",", "Paris", "است")
+    )
+    assert _visual_order(plain) == ["است", "New", "York", "2026", ",", "Paris", "این"]
+
+    mixed = (
+        HighlightToken(text="شهر", score=0.0, phrase=None),
+        HighlightToken(text="New", score=1.0, phrase="New York"),
+        HighlightToken(text="York", score=1.0, phrase="New York"),
+        HighlightToken(text="City", score=0.0, phrase=None),
+        HighlightToken(text="(", score=0.0, phrase=None),
+        HighlightToken(text="بزرگ", score=0.0, phrase=None),
+        HighlightToken(text=")", score=0.0, phrase=None),
+    )
+    assert _visual_order(mixed) == ["(", "بزرگ", ")", "New York", "City", "شهر"]

@@ -2,6 +2,7 @@
 
 import math
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -1796,6 +1797,58 @@ def _layout_rtl_highlight_lines(
     return lines
 
 
+def _bidi_classes(text: str) -> set[str]:
+    """Return the Unicode bidirectional classes of the characters in `text`."""
+    return {unicodedata.bidirectional(character) for character in text}
+
+
+def _has_rtl(text: str) -> bool:
+    """Return whether `text` contains a strong RTL character."""
+    return bool(_bidi_classes(text) & {"R", "AL"})
+
+
+def _is_strong_ltr(text: str) -> bool:
+    """Return whether `text` has a strong LTR character and no RTL ones."""
+    return "L" in _bidi_classes(text) and not _has_rtl(text)
+
+
+def _reorder_ltr_runs(
+    line: list[tuple[_TextSpan, float, float]],
+) -> list[tuple[_TextSpan, float, float]]:
+    """Reverse LTR runs in a logical RTL line so they read left to right.
+
+    Following UAX #9, a run starts and ends with a strong LTR span and may
+    contain neutral spans such as digits or punctuation, but no RTL span.
+
+    Args:
+        line: Logical-order `(span, box width, preceding gap)` entries.
+
+    Returns:
+        Entries in RTL placement order, with each gap reassigned so the
+        spacing still matches the logical neighbours.
+    """
+    reordered = list(line)
+    start = 0
+    while start < len(line):
+        if not _is_strong_ltr(line[start][0].text):
+            start += 1
+            continue
+        end = start
+        probe = start + 1
+        while probe < len(line) and not _has_rtl(line[probe][0].text):
+            if _is_strong_ltr(line[probe][0].text):
+                end = probe
+            probe += 1
+        run = line[start : end + 1]
+        gaps = [run[0][2]] + [gap for _, _, gap in run[:0:-1]]
+        reordered[start : end + 1] = [
+            (span, width, gap)
+            for (span, width, _), gap in zip(run[::-1], gaps, strict=True)
+        ]
+        start = end + 1
+    return reordered
+
+
 def _draw_highlight_legend_bar(
     axes: Axes,
     canvas: FigureCanvasAgg,
@@ -2824,7 +2877,7 @@ class MatplotlibKeyphrasePlotter(IKeyphrasePlotter):
             if cursor_y < 0.24:
                 break
             cursor_x = card_w - 0.32
-            for span, box_w, gap in line:
+            for span, box_w, gap in _reorder_ltr_runs(line):
                 cursor_x -= gap
                 span_left = cursor_x - box_w
                 if span.phrase is not None:
