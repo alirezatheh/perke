@@ -8,6 +8,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-14
+
 ### Changed
 - Refreshed `perke`'s light and dark plotting palettes (`THEME_PALETTES`) and `docs/assets/social-preview.png` to the Persian Pomegranate & Saffron palette.
 - Preferred `Vazirmatn` in Persian RTL plot rendering when available, with automatic fallback to `.SF Arabic` (paired with a Latin sans-serif stack), `Vazir`, `Noto Naskh Arabic`, `Noto Sans Arabic`, and `DejaVu Sans`.
@@ -108,7 +110,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - First version of CLI added
 
 
-[Unreleased]: https://github.com/alirezatheh/perke/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/alirezatheh/perke/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/alirezatheh/perke/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/alirezatheh/perke/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/alirezatheh/perke/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/alirezatheh/perke/compare/v0.4.4...v0.5.0
