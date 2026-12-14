@@ -8,6 +8,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-14
+
 ### Fixed
 - Fixed `plot_text_highlights` drawing adjacent left-to-right tokens in reverse inside Persian text, for example `New York` as `York New`. Runs of Latin tokens, including digits and punctuation between them, are now placed left to right following UAX #9. Thanks to John6666 on the Hugging Face forum for the report.
 
@@ -113,7 +115,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - First version of CLI added
 
 
-[Unreleased]: https://github.com/alirezatheh/perke/compare/v0.5.3...HEAD
+[Unreleased]: https://github.com/alirezatheh/perke/compare/v0.5.4...HEAD
+[0.5.4]: https://github.com/alirezatheh/perke/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/alirezatheh/perke/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/alirezatheh/perke/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/alirezatheh/perke/compare/v0.5.0...v0.5.1

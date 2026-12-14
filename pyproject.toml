@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "perke"
-version = "0.5.3"
+version = "0.5.4"
 description = "Persian unsupervised graph-based keyphrase extraction with Clean Architecture, CQRS, CLI, and Persian RTL visualization tools"
 readme = "README.md"
 license = "MIT"
@@ -155,7 +155,7 @@ module = [
 ignore_missing_imports = true
 
 [tool.bumpver]
-current_version = "0.5.3"
+current_version = "0.5.4"
 version_pattern = "MAJOR.MINOR.PATCH"
 commit = false
 
