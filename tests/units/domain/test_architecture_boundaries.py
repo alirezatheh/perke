@@ -7,17 +7,15 @@ import perke
 from perke.application.mediator import Mediator, ensure_handlers_registered
 
 _PACKAGE_ROOT = Path(perke.__file__).resolve().parent
-_EXTERNAL_ADAPTER_LIBRARIES = frozenset(
-    {
-        "hazm",
-        "huggingface_hub",
-        "nltk",
-        "matplotlib",
-        "arabic_reshaper",
-        "bidi",
-        "typer",
-    }
-)
+_EXTERNAL_ADAPTER_LIBRARIES = frozenset({
+    "hazm",
+    "huggingface_hub",
+    "nltk",
+    "matplotlib",
+    "arabic_reshaper",
+    "bidi",
+    "typer",
+})
 _DOMAIN_FORBIDDEN_LIBRARIES = _EXTERNAL_ADAPTER_LIBRARIES | frozenset({"inject"})
 _HANDLER_BASE_NAMES = frozenset({"ICommandHandler", "IQueryHandler"})
 

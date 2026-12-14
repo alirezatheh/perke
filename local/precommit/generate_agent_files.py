@@ -402,12 +402,10 @@ def _plan_roles() -> dict[Path, str]:
             or not body.strip()
         ):
             raise ValueError(f"Role description and body must not be empty: {source}")
-        frontmatter = _render_frontmatter(
-            [
-                ("name", name),
-                ("description", json.dumps(description, ensure_ascii=False)),
-            ]
-        )
+        frontmatter = _render_frontmatter([
+            ("name", name),
+            ("description", json.dumps(description, ensure_ascii=False)),
+        ])
         banner = BANNER.format(source=source.relative_to(REPO_ROOT).as_posix())
         for directory, suffix in ROLE_TARGETS:
             output = REPO_ROOT / directory / f"{name}{suffix}"

@@ -790,14 +790,12 @@ def _extract_rows(result: Any) -> list[dict[str, Any]]:
             if phrase in surfaces or phrase == cand.canonical_form:
                 occurrences = cand.frequency
                 break
-        rows.append(
-            {
-                "rank": rank,
-                "phrase": phrase,
-                "score": float(weight),
-                "mentions": occurrences,
-            }
-        )
+        rows.append({
+            "rank": rank,
+            "phrase": phrase,
+            "score": float(weight),
+            "mentions": occurrences,
+        })
     return rows
 
 
@@ -1183,16 +1181,14 @@ def _render_results(
         unsafe_allow_html=True,
     )
 
-    tab_highlights, tab_graph, tab_scores, tab_topics, tab_pos, tab_cmp = st.tabs(
-        [
-            "Highlights",
-            "Network Graph",
-            "Scores",
-            "Topic Clusters",
-            "Positions",
-            "5-Model Compare",
-        ]
-    )
+    tab_highlights, tab_graph, tab_scores, tab_topics, tab_pos, tab_cmp = st.tabs([
+        "Highlights",
+        "Network Graph",
+        "Scores",
+        "Topic Clusters",
+        "Positions",
+        "5-Model Compare",
+    ])
 
     with tab_highlights:
         _render_plot_tab(
