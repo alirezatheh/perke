@@ -26,6 +26,26 @@ def test_is_alphanumeric_allows_configured_punctuation_marks() -> None:
     assert is_alphanumeric("پردازش_زبان", valid_punctuation_marks="- _") is True
 
 
+@pytest.mark.parametrize(
+    ("word", "expected"),
+    [
+        ("کتاب\u200cها", True),
+        ("زبان\u200cهای", True),
+        ("می\u200cپردازد", True),
+        ("\u200cکتاب", False),
+        ("کتاب\u200c", False),
+        ("کتاب\u200c\u200cها", False),
+        ("کتاب\u200c-ها", False),
+        ("12\u200c34", False),
+    ],
+)
+def test_is_alphanumeric_allows_zwnj_only_between_letters(
+    word: str, expected: bool
+) -> None:
+    """Verify half-spaces count as part of a word only between letters."""
+    assert is_alphanumeric(word) is expected
+
+
 def test_select_candidates_with_longest_pos_and_keyword_sequences(
     sample_sentences: list[Sentence],
 ) -> None:
@@ -115,6 +135,22 @@ def test_filter_candidates_enforces_every_lexical_and_pos_rule() -> None:
     )
 
     assert list(filtered.keys()) == ["پردازش زبان"]
+
+
+def test_filter_candidates_keeps_half_space_words() -> None:
+    """Verify candidates containing ZWNJ-joined words survive filtering."""
+    candidates: dict[str, Candidate] = {}
+    add_candidate_occurrence(
+        candidates,
+        ["پردازش", "زبان\u200cهای", "طبیعی"],
+        0,
+        ["NOUN", "NOUN", "ADJ"],
+        ["پردازش", "زبان", "طبیع"],
+    )
+
+    filtered = filter_candidates(candidates=candidates)
+
+    assert list(filtered.keys()) == ["پردازش زبان طبیع"]
 
 
 def test_filter_candidates_allows_non_alphanumeric_when_disabled() -> None:

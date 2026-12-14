@@ -13,6 +13,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Preferred `Vazirmatn` in Persian RTL plot rendering when available, with automatic fallback to `.SF Arabic` (paired with a Latin sans-serif stack), `Vazir`, `Noto Naskh Arabic`, `Noto Sans Arabic`, and `DejaVu Sans`.
 - Regenerated all six README showcase figures under `docs/assets/*-demo.png` in scientific light mode and updated `examples/plotting_showcase.py` to default to `theme="light"`.
 
+### Fixed
+- Stopped `filter_candidates` from dropping candidates that contain zero-width non-joiner (half-space) words such as `کتاب‌ها`, which removed them from `TopicRank` and `MultipartiteRank` before ranking. `is_alphanumeric` now accepts a ZWNJ between two letters. Regenerated the README showcase figures. Thanks to John6666 on the Hugging Face forum for the report.
+
 ## [0.5.2] - 2026-12-12
 
 ### Changed

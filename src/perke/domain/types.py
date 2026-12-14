@@ -46,6 +46,7 @@ GraphEdgeKind = Literal[
 ]
 
 PERSIAN_PUNCTUATION_MARKS: str = "ـ؟؛،"
+ZERO_WIDTH_NON_JOINER: str = "\u200c"
 
 DEFAULT_VALID_POS_TAGS: frozenset[str] = frozenset({"NOUN", "ADJ"})
 DEFAULT_POSITION_RANK_POS_TAGS: frozenset[str] = frozenset(

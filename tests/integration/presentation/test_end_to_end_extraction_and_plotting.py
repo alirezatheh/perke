@@ -73,6 +73,15 @@ def test_classic_extractor_on_example_persian_article(
 
 
 @pytest.mark.usefixtures("warm_hazm_session")
+@pytest.mark.parametrize("model", ["topic_rank", "multipartite_rank"])
+def test_topic_models_keep_half_space_candidates(model: str) -> None:
+    """Verify ZWNJ-joined nouns are not dropped before topic ranking."""
+    result = extract_keyphrases("کتاب‌ها و دانش", model=model, top_n=2)
+
+    assert {phrase for phrase, _ in result.keyphrases} == {"کتاب‌ها", "دانش"}
+
+
+@pytest.mark.usefixtures("warm_hazm_session")
 def test_high_level_comparison_and_all_six_persian_rtl_plots(tmp_path: Path) -> None:
     """Verify `extract_keyphrases`, `compare_models`, and all 6 RTL plots."""
     result = extract_keyphrases(PERSIAN_ARTICLE, model="multipartite_rank", top_n=6)

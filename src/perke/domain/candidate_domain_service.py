@@ -5,13 +5,16 @@ from collections.abc import Callable
 
 from perke.domain.exceptions import InvalidParameterError
 from perke.domain.models import Candidate, Sentence
-from perke.domain.types import PERSIAN_PUNCTUATION_MARKS
+from perke.domain.types import PERSIAN_PUNCTUATION_MARKS, ZERO_WIDTH_NON_JOINER
 
 logger = logging.getLogger(__name__)
 
 
 def is_alphanumeric(word: str, valid_punctuation_marks: str = "-") -> bool:
     """Return whether `word` has only alphanumeric chars and allowed marks.
+
+    Zero-width non-joiners (half-spaces) are allowed only between two
+    letters, as in Persian words such as `کتاب‌ها`.
 
     Args:
         word: Token to inspect.
@@ -21,7 +24,15 @@ def is_alphanumeric(word: str, valid_punctuation_marks: str = "-") -> bool:
     Returns:
         `True` when `word` is alphanumeric after stripping allowed marks.
     """
-    cleaned = word
+    if not all(
+        0 < index < len(word) - 1
+        and word[index - 1].isalpha()
+        and word[index + 1].isalpha()
+        for index, character in enumerate(word)
+        if character == ZERO_WIDTH_NON_JOINER
+    ):
+        return False
+    cleaned = word.replace(ZERO_WIDTH_NON_JOINER, "")
     for punctuation_mark in valid_punctuation_marks.split():
         cleaned = cleaned.replace(punctuation_mark, "")
     return cleaned.isalnum()
