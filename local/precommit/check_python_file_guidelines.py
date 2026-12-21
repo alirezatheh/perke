@@ -45,18 +45,16 @@ DEPRECATED_TYPING_GENERICS = {
     "Type": "type",
 }
 
-LOG_METHODS = frozenset(
-    {
-        "debug",
-        "info",
-        "warning",
-        "warn",
-        "error",
-        "critical",
-        "exception",
-        "log",
-    }
-)
+LOG_METHODS = frozenset({
+    "debug",
+    "info",
+    "warning",
+    "warn",
+    "error",
+    "critical",
+    "exception",
+    "log",
+})
 
 
 def _is_typer_exempt(path: Path) -> bool:
