@@ -196,14 +196,12 @@ def _extract_rows(result: Any) -> list[dict[str, Any]]:
             if phrase in surfaces or phrase == cand.canonical_form:
                 occurrences = cand.frequency
                 break
-        rows.append(
-            {
-                "rank": rank,
-                "phrase": phrase,
-                "score": round(float(weight), 6),
-                "mentions": int(occurrences),
-            }
-        )
+        rows.append({
+            "rank": rank,
+            "phrase": phrase,
+            "score": round(float(weight), 6),
+            "mentions": int(occurrences),
+        })
     return rows
 
 
